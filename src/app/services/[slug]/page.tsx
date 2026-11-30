@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [x, s] = await Promise.all([getService((await params).slug), getSettings()]);
   if (!x) return { title: "Service Not Found" };
   return {
-    title: x.seoTitle || `${x.name} in ${s.city}, ${s.region}`,
+    title: { absolute: x.seoTitle || `${x.name} in ${s.city}, ${s.region} | ${s.businessName}` },
     description: x.seoDescription || x.summary,
     alternates: { canonical: `/services/${x.slug}` },
     openGraph: { title: x.seoTitle || x.name, description: x.seoDescription || x.summary, url: `${site.url}/services/${x.slug}` },

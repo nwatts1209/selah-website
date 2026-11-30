@@ -121,8 +121,8 @@ export const defaultSettings: SiteSettings = {
 };
 
 export const defaultHome: HomeContent = {
-  seoTitle: "Selah Consulting | Chattanooga Business Consultant & Cost Reduction",
-  seoDescription: "Selah Consulting helps Chattanooga-area businesses cut costs, fix inefficient operations and improve profit margins. Bill and vendor audits, operational efficiency audits and practical recommendations. Free consultation.",
+  seoTitle: "Chattanooga Business Consultant | Selah Consulting",
+  seoDescription: "Selah Consulting helps Chattanooga businesses cut costs, fix inefficient operations and grow profit margins. Bill audits, efficiency audits. Free consultation.",
   heroEyebrow: "Chattanooga Business Consulting",
   heroTitle: "Find the profit hiding in",
   heroAccent: "your operations.",
@@ -210,7 +210,7 @@ We're local, independent and vendor-neutral. We don't sell software and we don't
       { q: "Do you help implement the recommendations?", a: "Yes, if you'd like. Many clients continue with our Implementation Support service to make sure the changes stick." },
     ],
     seoTitle: "Operational Efficiency Audit in Chattanooga, TN",
-    seoDescription: "An on-site operational efficiency audit for Chattanooga-area businesses. Find where time and money leak, get costed recommendations and a 30/60/90-day action plan.",
+    seoDescription: "On-site operational efficiency audit for Chattanooga businesses. Find where time and money leak and get a costed 30/60/90-day action plan.",
   },
   {
     slug: "bill-vendor-cost-audit",
@@ -251,7 +251,7 @@ You pay a share of the verified savings, billed as the savings show up on your b
       { q: "What does it cost?", a: "Nothing up front. You pay a percentage of the savings we verify on your actual bills. No savings, no fee." },
     ],
     seoTitle: "Bill Audit & Vendor Cost Reduction in Chattanooga, TN",
-    seoDescription: "Cut recurring business expenses with a bill and vendor cost audit: merchant processing, telecom, software, waste, utilities and more. Chattanooga-based. No savings, no fee.",
+    seoDescription: "Cut recurring business costs: merchant processing, telecom, software, waste, utilities and more. Chattanooga-based bill audits. No savings, no fee.",
   },
   {
     slug: "process-mapping-sops",
@@ -286,7 +286,7 @@ Quoting and estimating, job scheduling and dispatch, customer onboarding, purcha
       { q: "How many processes can we document?", a: "Most projects cover up to three processes and five SOPs. More can be added." },
     ],
     seoTitle: "Process Mapping & SOP Writing in Chattanooga, TN",
-    seoDescription: "Document how your business works. Process mapping workshops and plain-language standard operating procedures (SOPs) for Chattanooga-area businesses.",
+    seoDescription: "Process mapping workshops and plain-language standard operating procedures (SOPs) for Chattanooga-area businesses. Make your work repeatable.",
   },
   {
     slug: "technology-software-review",
@@ -319,7 +319,7 @@ We don't resell software or take referral fees from vendors, so our advice is un
       { q: "Do you sell or resell software?", a: "No. We are completely vendor-neutral and don't take referral fees, so our recommendations are based only on what fits your business." },
     ],
     seoTitle: "Business Software & Technology Review in Chattanooga, TN",
-    seoDescription: "A vendor-neutral review of your business software: cut overlapping subscriptions, fill gaps, and get a 12-month technology roadmap. Chattanooga-based consulting.",
+    seoDescription: "Vendor-neutral review of your business software. Cut overlapping subscriptions, fill gaps and get a 12-month technology roadmap. Chattanooga, TN.",
   },
   {
     slug: "implementation-support",
@@ -344,14 +344,14 @@ Available as a monthly retainer or by the hour for one-off help.`,
     faqs: [
       { q: "Do I need to do an audit first?", a: "It helps, but it isn't required. If you already know what needs to change, we can help you make it happen." },
     ],
-    seoTitle: "Business Improvement Implementation Support | Chattanooga, TN",
-    seoDescription: "Hands-on help putting business improvement recommendations into place, with weekly check-ins and progress reporting. Chattanooga-based consulting.",
+    seoTitle: "Implementation Support for Businesses | Chattanooga, TN",
+    seoDescription: "Hands-on help putting business improvements in place, with weekly check-ins and progress reports. Chattanooga-based consulting.",
   },
 ];
 
 export const defaultAbout: AboutContent = {
   seoTitle: "About Selah Consulting | Chattanooga Business Consultant",
-  seoDescription: "Selah Consulting is a Chattanooga-based, vendor-neutral consulting firm helping owner-led businesses pause, see clearly, cut costs and act.",
+  seoDescription: "Selah Consulting is a Chattanooga-based, vendor-neutral consulting firm helping owner-led businesses cut costs, fix operations and act with confidence.",
   heroTitle: "Pause. See clearly. Then act.",
   heroText: "Selah is a Chattanooga-based diagnostic business consulting firm. We help owner-led companies step back from the daily rush, see exactly where time and money are going, and make confident changes.",
   storyEyebrow: "Why “Selah”",
@@ -377,8 +377,8 @@ export const defaultAbout: AboutContent = {
 };
 
 export const defaultLocal: LocalContent = {
-  seoTitle: "Business Consultant in Chattanooga, TN | Cost Reduction Consulting",
-  seoDescription: "Looking for a business consultant in Chattanooga? Selah Consulting helps local businesses cut costs, fix inefficient operations and improve profit margins. Serving Chattanooga, Hamilton County, North Georgia and Northeast Alabama.",
+  seoTitle: "Business Consultant in Chattanooga, TN | Selah Consulting",
+  seoDescription: "Chattanooga business consultant helping local companies cut costs, fix inefficient operations and improve margins. Serving Hamilton County and North Georgia.",
   heroTitle: "Business consulting for Chattanooga businesses.",
   heroText: "Locally based, independent and vendor-neutral. We help Chattanooga-area business owners find the inefficiencies and overcharges eating their margins, and build a clear plan to fix them.",
   body: `Chattanooga has a strong community of owner-led businesses: contractors and trades, manufacturers, logistics companies, medical and professional offices, restaurants, and family businesses that have grown over generations. Many have grown faster than their processes, systems and vendor contracts.
