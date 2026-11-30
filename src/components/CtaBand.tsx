@@ -1,17 +1,19 @@
 import Link from "next/link";
 import Topo from "./Topo";
 import { Calendar } from "./Icons";
+import { getSettings } from "@/lib/content";
 
-export default function CtaBand({ title = "Let's Find Out If We Can Help", text = "Book a free, no-pressure 30-minute consultation. We'll look at where your business is losing time and money, and tell you honestly whether we're the right fit." }: { title?: string; text?: string }) {
+export default async function CtaBand({ title, text }: { title?: string; text?: string }) {
+  const s = await getSettings();
   return (
     <section className="section dark deep cta-band">
       <Topo />
       <div className="wrap">
-        <span className="eyebrow">Free Consultation</span>
-        <h2>{title}</h2>
-        <p className="lead">{text}</p>
+        <span className="eyebrow">{s.ctaEyebrow}</span>
+        <h2>{title ?? s.ctaTitle}</h2>
+        <p className="lead">{text ?? s.ctaText}</p>
         <div className="btn-row">
-          <Link href="/book" className="btn primary shimmer"><Calendar /> Schedule My Free Consultation</Link>
+          <Link href="/book" className="btn primary shimmer"><Calendar /> {s.ctaButton}</Link>
         </div>
       </div>
     </section>

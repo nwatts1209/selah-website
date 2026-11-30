@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Topo from "@/components/Topo";
-import { site } from "@/lib/site";
+import { getSettings } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
 
-export default function Privacy() {
+export default async function Privacy() {
+  const s = await getSettings();
+  const site = { name: s.businessName, email: s.email };
   return (
     <>
       <section className="dark page-hero">

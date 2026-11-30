@@ -1,10 +1,10 @@
 "use client";
 import { useActionState } from "react";
 import { submitInquiry, type BookState } from "./actions";
-import { interestOptions, site, sizeOptions } from "@/lib/site";
+import { interestOptions, sizeOptions } from "@/lib/site";
 import { Calendar, Check } from "@/components/Icons";
 
-export default function BookForm() {
+export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
   const [state, action, pending] = useActionState<BookState, FormData>(submitInquiry, { ok: false });
 
   if (state.ok) {
@@ -13,8 +13,8 @@ export default function BookForm() {
         <div className="icon-badge"><Check /></div>
         <h2>Thank you{state.firstName ? `, ${state.firstName}` : ""}!</h2>
         <p className="lead" style={{ margin: "0 auto 24px" }}>We&apos;ve received your request and will reach out within one business day to confirm a time for your free consultation.</p>
-        {site.bookingUrl && (
-          <a className="btn primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer"><Calendar /> Pick a Time Now</a>
+        {bookingUrl && (
+          <a className="btn primary" href={bookingUrl} target="_blank" rel="noopener noreferrer"><Calendar /> Pick a Time Now</a>
         )}
       </div>
     );

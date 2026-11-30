@@ -1,68 +1,53 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Topo from "@/components/Topo";
 import CtaBand from "@/components/CtaBand";
-import { Alert, Arrow, Bills, Calendar, Check, Compass, Ops, Shield, Trend } from "@/components/Icons";
+import Faqs from "@/components/Faqs";
+import { Alert, Arrow, Calendar, Check, Pin, TileIcon } from "@/components/Icons";
 import { listPosts, formatDate } from "@/lib/blog";
+import { getHome, getServices, getSettings } from "@/lib/content";
+import { site } from "@/lib/site";
 
 export const revalidate = 300;
 
-const pains = [
-  "Revenue is up, but profit isn't keeping pace",
-  "Your team is always busy, yet work still slips through the cracks",
-  "Bills and vendor contracts keep creeping up and nobody has time to check them",
-  "Processes live in people's heads instead of on paper",
-  "You pay for software that overlaps, or that nobody really uses",
-  "You know something needs to change, but not where to start",
-];
-
-const pillars = [
-  { icon: Ops, title: "Find the Inefficiencies", text: "We spend time inside your operation: shadowing your team, mapping workflows and following the money, to pinpoint where time and margin are leaking.", href: "/services#operational-efficiency-audit" },
-  { icon: Bills, title: "Cut Costs Without Cutting Corners", text: "We review your recurring bills and vendor contracts line by line to catch errors, overcharges and better options, often improving service at the same time.", href: "/services#bill-vendor-cost-audit" },
-  { icon: Compass, title: "Get a Clear Plan Forward", text: "You get prioritized, costed recommendations and a 30/60/90-day action plan. If you'd like, we stay on to help you put them in place.", href: "/services#implementation-support" },
-];
-
-const steps = [
-  { t: "Listen", d: "A free conversation about your business, your goals, and what's keeping you up at night." },
-  { t: "Discover", d: "We gather the data: bills, contracts, workflows, and time with the people doing the work." },
-  { t: "Analyze", d: "We benchmark, quantify every finding, and separate quick wins from bigger moves." },
-  { t: "Act", d: "You get a clear, prioritized plan. We can help you carry it out and make it stick." },
-];
+export async function generateMetadata(): Promise<Metadata> {
+  const h = await getHome();
+  return { title: { absolute: h.seoTitle }, description: h.seoDescription, alternates: { canonical: "/" } };
+}
 
 export default async function Home() {
-  const posts = await listPosts(3);
+  const [h, s, services, posts] = await Promise.all([getHome(), getSettings(), getServices(), listPosts(3)]);
   return (
     <>
       <section className="dark hero">
         <Topo />
         <div className="wrap">
           <div>
-            <span className="eyebrow">Business Consulting for Owner-Led Companies</span>
-            <h1>Find the profit hiding in <em>your operations.</em></h1>
-            <p className="lead">Selah helps struggling and growing businesses uncover the inefficiencies and overcharges eating their margins, then builds a clear plan to fix them. Turn insight into action.</p>
+            <span className="eyebrow">{h.heroEyebrow}</span>
+            <h1>{h.heroTitle} <em>{h.heroAccent}</em></h1>
+            <p className="lead">{h.heroText}</p>
             <div className="btn-row">
-              <Link href="/book" className="btn primary shimmer"><Calendar /> Book a Free Consultation</Link>
+              <Link href="/book" className="btn primary shimmer"><Calendar /> {h.heroButton}</Link>
               <Link href="/services" className="btn ghost-dark">Explore Services <Arrow /></Link>
             </div>
             <div className="hero-proof">
-              <span><Check /> Vendor-neutral</span>
-              <span><Check /> No referral fees</span>
-              <span><Check /> Bill audits: no savings, no fee</span>
+              {h.heroBullets.map((b) => (<span key={b}><Check /> {b}</span>))}
             </div>
           </div>
-          <Image className="hero-mark" src="/brand/lion-champagne.png" alt="" width={1024} height={1065} priority />
+          <Image className="hero-mark" src="/brand/lion-champagne.png" alt={`${s.businessName} lion emblem`} width={1024} height={1065} priority />
         </div>
       </section>
 
       <section className="section white">
         <div className="wrap split">
           <div>
-            <span className="eyebrow">Sound Familiar?</span>
-            <h2>Working harder isn&apos;t fixing the bottom line.</h2>
-            <p className="lead">Most margin problems aren&apos;t effort problems. They come from small leaks in processes, bills and systems that nobody has had time to look at. That&apos;s what we look at.</p>
+            <span className="eyebrow">{h.painsEyebrow}</span>
+            <h2>{h.painsTitle}</h2>
+            <p className="lead">{h.painsText}</p>
           </div>
           <div className="pains">
-            {pains.map((p) => (<div key={p}><Alert /><span>{p}</span></div>))}
+            {h.pains.map((p) => (<div key={p}><Alert /><span>{p}</span></div>))}
           </div>
         </div>
       </section>
@@ -70,17 +55,17 @@ export default async function Home() {
       <section className="section">
         <div className="wrap">
           <div className="section-head center">
-            <span className="eyebrow">What We Do</span>
-            <h2>Clarity first. Then action.</h2>
-            <p className="lead">Three ways we help you protect and grow your margins.</p>
+            <span className="eyebrow">{h.pillarsEyebrow}</span>
+            <h2>{h.pillarsTitle}</h2>
+            <p className="lead">{h.pillarsText}</p>
           </div>
-          <div className="grid g3">
-            {pillars.map(({ icon: I, title, text, href }) => (
-              <div className="card" key={title}>
-                <div className="icon-badge"><I /></div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <Link className="card-link" href={href}>Learn more <Arrow width={16} height={16} /></Link>
+          <div className={`grid ${h.pillars.length % 3 === 0 ? "g3" : h.pillars.length === 4 ? "g4" : "g2"}`}>
+            {h.pillars.map((t) => (
+              <div className="card" key={t.title}>
+                <div className="icon-badge"><TileIcon name={t.icon} /></div>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                {t.href && <Link className="card-link" href={t.href}>Learn more <Arrow width={16} height={16} /></Link>}
               </div>
             ))}
           </div>
@@ -91,17 +76,36 @@ export default async function Home() {
         <Topo />
         <div className="wrap">
           <div className="section-head center">
-            <span className="eyebrow">How It Works</span>
-            <h2 style={{ color: "#fff" }}>A simple, proven process.</h2>
-            <p className="lead">No jargon, no 200-page binders. Just a clear look at your business and a plan you can act on.</p>
+            <span className="eyebrow">{h.stepsEyebrow}</span>
+            <h2 style={{ color: "#fff" }}>{h.stepsTitle}</h2>
+            <p className="lead">{h.stepsText}</p>
           </div>
           <div className="steps">
-            {steps.map((s, i) => (
-              <div className="step" key={s.t}>
+            {h.steps.map((st, i) => (
+              <div className="step" key={st.title}>
                 <div className="num">{i + 1}</div>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="section-head center">
+            <span className="eyebrow">Services</span>
+            <h2>How we can help.</h2>
+          </div>
+          <div className="grid g3">
+            {services.map((x) => (
+              <Link href={`/services/${x.slug}`} className="card post-card" key={x.slug}>
+                <div className="icon-badge"><TileIcon name={x.icon} /></div>
+                <h3>{x.name}</h3>
+                <p>{x.summary}</p>
+                <span className="card-link">Learn more <Arrow width={16} height={16} /></span>
+              </Link>
             ))}
           </div>
         </div>
@@ -110,16 +114,31 @@ export default async function Home() {
       <section className="section white">
         <div className="wrap">
           <div className="section-head center">
-            <span className="eyebrow">Why Selah</span>
-            <h2>On your side of the table.</h2>
+            <span className="eyebrow">{h.whyEyebrow}</span>
+            <h2>{h.whyTitle}</h2>
           </div>
           <div className="promise">
-            <div><div className="icon-badge"><Shield /></div><b>Vendor-Neutral</b><p>We don&apos;t sell software or take referral fees, so every recommendation is about what&apos;s best for you.</p></div>
-            <div><div className="icon-badge"><Trend /></div><b>Results You Can Measure</b><p>Every finding comes with an estimated dollar impact, so you know exactly what&apos;s worth doing first.</p></div>
-            <div><div className="icon-badge"><Bills /></div><b>Aligned Incentives</b><p>Our bill and vendor audits are paid only from verified savings. No savings, no fee.</p></div>
+            {h.why.map((t) => (<div key={t.title}><div className="icon-badge"><TileIcon name={t.icon} /></div><b>{t.title}</b><p>{t.text}</p></div>))}
           </div>
         </div>
       </section>
+
+      <section className="section dark tight">
+        <Topo />
+        <div className="wrap split">
+          <div>
+            <span className="eyebrow">Local To {s.city}</span>
+            <h2 style={{ color: "#fff" }}>Proudly serving {s.city} and the surrounding area.</h2>
+            <p className="lead">On-site when it matters, remote when it&apos;s easier. We work with businesses across the region and beyond.</p>
+            <Link href={site.localPath} className="btn ghost-dark" style={{ marginTop: 8 }}>{s.city} Business Consulting <Arrow /></Link>
+          </div>
+          <div className="areas" style={{ alignSelf: "center" }}>
+            {s.serviceAreas.map((a) => (<span key={a}><Pin />{a}</span>))}
+          </div>
+        </div>
+      </section>
+
+      <Faqs title={h.faqTitle} faqs={h.faqs} />
 
       {posts.length > 0 && (
         <section className="section">

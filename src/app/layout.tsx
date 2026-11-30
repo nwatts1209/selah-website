@@ -1,36 +1,55 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { getHome, getServices, getSettings } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const cinzel = Cinzel({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-cinzel", display: "swap" });
 const jbm = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-jbm", display: "swap" });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Operational Efficiency & Cost Reduction`, template: `%s | ${site.name}` },
-  description: site.description,
-  openGraph: { type: "website", siteName: site.name, url: site.url, title: site.name, description: site.description, images: ["/brand/lion-champagne.png"] },
-  twitter: { card: "summary", title: site.name, description: site.description },
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [s, home] = await Promise.all([getSettings(), getHome()]);
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: home.seoTitle, template: `%s | ${s.businessName}` },
+    description: home.seoDescription,
+    applicationName: s.businessName,
+    openGraph: { type: "website", siteName: s.businessName, locale: "en_US", url: site.url, title: s.businessName, description: home.seoDescription },
+    twitter: { card: "summary_large_image", title: s.businessName, description: home.seoDescription },
+    alternates: { canonical: "/" },
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
+    other: { "geo.region": "US-TN", "geo.placename": s.city },
+  };
+}
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0B1222" };
 
-const orgLd = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  logo: `${site.url}/brand/lion-champagne.png`,
-  description: site.description,
-  slogan: site.tagline,
-};
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const [s, home, services] = await Promise.all([getSettings(), getHome(), getServices()]);
+  const sameAs = [s.linkedinUrl, s.googleBusinessUrl].filter(Boolean);
+  const org = {
+    "@context": "https://schema.org",
+    "@type": ["ProfessionalService", "LocalBusiness"],
+    "@id": `${site.url}/#business`,
+    name: s.businessName,
+    url: site.url,
+    email: s.email,
+    ...(s.phone ? { telephone: s.phone } : {}),
+    logo: `${site.url}/brand/lion-champagne.png`,
+    image: `${site.url}/opengraph-image`,
+    description: home.seoDescription,
+    slogan: s.tagline,
+    priceRange: "Free consultation",
+    address: { "@type": "PostalAddress", addressLocality: s.city, addressRegion: s.region, addressCountry: "US" },
+    areaServed: s.serviceAreas.map((a) => ({ "@type": "Place", name: a })),
+    knowsAbout: ["Operational efficiency", "Cost reduction", "Bill auditing", "Vendor contract negotiation", "Process improvement", "Standard operating procedures", "Profit margin improvement", "Business consulting"],
+    hasOfferCatalog: { "@type": "OfferCatalog", name: "Consulting Services", itemListElement: services.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.name, url: `${site.url}/services/${x.slug}` } })) },
+    ...(sameAs.length ? { sameAs } : {}),
+  };
   return (
     <html lang="en" className={`${inter.variable} ${cinzel.variable} ${jbm.variable}`}>
       <body>
@@ -38,7 +57,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+        <JsonLd data={org} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: s.businessName, publisher: { "@id": `${site.url}/#business` } }} />
+        <Analytics />
       </body>
     </html>
   );

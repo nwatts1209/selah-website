@@ -20,4 +20,11 @@ export const Implement = (p: P) => (<svg {...base} {...p}><path d="M4 20h4L19 9a
 export const Compass = (p: P) => (<svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></svg>);
 export const Trend = (p: P) => (<svg {...base} {...p}><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>);
 
-export const serviceIcon = { ops: Ops, bills: Bills, process: Process, tech: Tech, implement: Implement };
+export const iconMap = { ops: Ops, bills: Bills, process: Process, tech: Tech, implement: Implement, compass: Compass, shield: Shield, trend: Trend };
+export function TileIcon({ name }: { name?: string }) {
+  const I = iconMap[(name ?? "") as keyof typeof iconMap] ?? Compass;
+  return <I />;
+}
+export const Pin = (p: P) => (<svg {...base} {...p}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>);
+export const Plus = (p: P) => (<svg {...base} {...p}><path d="M12 5v14M5 12h14" /></svg>);
+export const Phone = (p: P) => (<svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>);

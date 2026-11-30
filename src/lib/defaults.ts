@@ -121,7 +121,7 @@ export const defaultSettings: SiteSettings = {
 };
 
 export const defaultHome: HomeContent = {
-  seoTitle: "Business Consultant in Chattanooga, TN | Cost Reduction & Operational Efficiency",
+  seoTitle: "Selah Consulting | Chattanooga Business Consultant & Cost Reduction",
   seoDescription: "Selah Consulting helps Chattanooga-area businesses cut costs, fix inefficient operations and improve profit margins. Bill and vendor audits, operational efficiency audits and practical recommendations. Free consultation.",
   heroEyebrow: "Chattanooga Business Consulting",
   heroTitle: "Find the profit hiding in",

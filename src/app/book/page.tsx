@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import Topo from "@/components/Topo";
 import BookForm from "./BookForm";
 import { Mail } from "@/components/Icons";
-import { site } from "@/lib/site";
+import { getSettings } from "@/lib/content";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
+export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Book a Free Consultation",
+  title: "Book a Free Consultation | Chattanooga Business Consultant",
   description: "Schedule a free, no-pressure 30-minute consultation with Selah Consulting to see if we can help your business cut costs and run more efficiently.",
   alternates: { canonical: "/book" },
 };
 
-export default function Book() {
+export default async function Book() {
+  const site = await getSettings();
   return (
     <>
       <section className="dark page-hero">
@@ -23,7 +26,7 @@ export default function Book() {
       </section>
       <section className="section tight">
         <div className="wrap book">
-          <BookForm />
+          <BookForm bookingUrl={site.bookingUrl} />
           <aside className="side-card">
             <h3>What to Expect</h3>
             <ol>
@@ -33,11 +36,13 @@ export default function Book() {
               <li><span><b>An honest answer</b>If we can help, we&apos;ll explain how. If not, we&apos;ll say so.</span></li>
             </ol>
             <hr />
+            {site.phone && <p style={{ margin: "0 0 10px", fontSize: 15.5 }}>Call <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} style={{ color: "var(--champagne)", fontWeight: 600 }}>{site.phone}</a></p>}
             <p style={{ margin: 0, fontSize: 15.5 }}>Prefer email?</p>
             <a href={`mailto:${site.email}`} style={{ color: "var(--champagne)", fontWeight: 600, display: "inline-flex", gap: 8, alignItems: "center", textDecoration: "none", marginTop: 6 }}><Mail width={18} height={18} /> {site.email}</a>
           </aside>
         </div>
       </section>
+      <Breadcrumbs items={[{ name: "Book a Consultation", path: "/book" }]} />
     </>
   );
 }

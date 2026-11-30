@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { marked } from "marked";
 import Topo from "@/components/Topo";
 import CtaBand from "@/components/CtaBand";
 import { ArrowLeft } from "@/components/Icons";
 import { formatDate, getPost, listPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
+import { md } from "@/lib/markdown";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -31,12 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
-  // Posts are written by Selah admins only (enforced by database security), so their HTML is trusted.
-  const html = await marked.parse(post.content_md);
+  const html = md(post.content_md);
   const ld = {
     "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt,
     datePublished: post.published_at, dateModified: post.updated_at, author: { "@type": "Person", name: post.author },
-    publisher: { "@type": "Organization", name: site.name }, mainEntityOfPage: `${site.url}/blog/${post.slug}`,
+    publisher: { "@id": `${site.url}/#business` }, mainEntityOfPage: `${site.url}/blog/${post.slug}`,
   };
   return (
     <>
@@ -55,7 +55,8 @@ export default async function PostPage({ params }: Props) {
         <article className="wrap article prose" dangerouslySetInnerHTML={{ __html: html }} />
       </section>
       <CtaBand />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+      <Breadcrumbs items={[{ name: "Insights", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
     </>
   );
 }

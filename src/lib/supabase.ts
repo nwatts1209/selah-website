@@ -9,10 +9,10 @@ function headers(extra: Record<string, string> = {}) {
   return { apikey: KEY!, Authorization: `Bearer ${KEY}`, "Content-Type": "application/json", ...extra };
 }
 
-export async function sbSelect<T>(path: string, revalidate = 300): Promise<T[]> {
+export async function sbSelect<T>(path: string, revalidate = 300, tags: string[] = ["blog"]): Promise<T[]> {
   if (!supabaseReady) return [];
   try {
-    const res = await fetch(`${URL_}/rest/v1/${path}`, { headers: headers(), next: { revalidate, tags: ["blog"] } });
+    const res = await fetch(`${URL_}/rest/v1/${path}`, { headers: headers(), next: { revalidate, tags } });
     if (!res.ok) return [];
     return (await res.json()) as T[];
   } catch {
