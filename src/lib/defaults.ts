@@ -128,7 +128,7 @@ export const defaultHome: HomeContent = {
   heroAccent: "your operations.",
   heroText: "Selah helps struggling and growing businesses in Chattanooga and beyond uncover the inefficiencies and overcharges eating their margins, then builds a clear plan to fix them. Turn insight into action.",
   heroButton: "Book a Free Consultation",
-  heroBullets: ["Locally owned in Chattanooga", "Vendor-neutral, no referral fees", "Bill audits: no savings, no fee"],
+  heroBullets: ["Locally owned in Chattanooga", "Vendor-neutral, no referral fees", "Bill audits: you keep 75% of the savings"],
   painsEyebrow: "Sound Familiar?",
   painsTitle: "Working harder isn't fixing the bottom line.",
   painsText: "Most margin problems aren't effort problems. They come from small leaks in processes, bills and systems that nobody has had time to look at. That's what we look at.",
@@ -162,14 +162,14 @@ export const defaultHome: HomeContent = {
   why: [
     { icon: "shield", title: "Vendor-Neutral", text: "We don't sell software or take referral fees, so every recommendation is about what's best for you." },
     { icon: "trend", title: "Results You Can Measure", text: "Every finding comes with an estimated dollar impact, so you know exactly what's worth doing first." },
-    { icon: "bills", title: "Aligned Incentives", text: "Our bill and vendor audits are paid only from verified savings. No savings, no fee." },
+    { icon: "bills", title: "Aligned Incentives", text: "Bill audits start with a flat review fee. Beyond that, we only earn when you save." },
   ],
   faqTitle: "Common Questions",
   faqs: [
     { q: "What does a business consultant actually do?", a: "We take an outside, objective look at how your business runs and where the money goes, find the inefficiencies and overcharges that are hurting your margins, and give you a clear, prioritized plan to fix them. If you want, we also help you put the plan into action." },
     { q: "What kinds of businesses do you work with?", a: "Owner-led businesses across many industries, typically with 10 to 150 employees. We don't specialize in one industry. We specialize in finding waste, cutting costs and improving profit margins wherever they hide." },
     { q: "Do you only work with businesses in Chattanooga?", a: "We're based in Chattanooga, TN and focus on the greater Chattanooga area, including North Georgia and Northeast Alabama. Much of our work can also be done remotely, so we're glad to talk with businesses outside the area." },
-    { q: "How much does it cost?", a: "The first consultation is free. Bill and vendor cost audits are paid only from verified savings, so if we don't save you money, you owe nothing. Other services are quoted as a fixed fee up front, so there are no surprises." },
+    { q: "How much does it cost?", a: "The first consultation is free. Bill and vendor cost audits have a flat review fee plus 25% of the savings we verify for the first 12 months, so most of what we earn depends on saving you money. Other services are quoted as a fixed fee up front, so there are no surprises." },
     { q: "How long does an engagement take?", a: "Most engagements run between two and ten weeks depending on the service and the size of your business. You'll get quick wins along the way, not just at the end." },
   ],
 };
@@ -222,10 +222,10 @@ We're local, independent and vendor-neutral. We don't sell software and we don't
     outcomes: ["Lower recurring costs", "Better service for the same or less money", "Cleaned-up contracts and auto-renewals"],
     deliverables: ["Vendor and contract inventory", "Savings summary report", "Renewal calendar"],
     duration: "6–10 Weeks",
-    pricing: "No savings, no fee: paid only from verified savings",
+    pricing: "Flat review fee + 25% of verified savings for 12 months",
     body: `Most businesses overpay on at least a few recurring bills. Not because anyone did anything wrong, but because nobody has time to read every statement, track every contract renewal, and compare every rate to the market.
 
-Our **Bill & Vendor Cost Audit** does exactly that, and you only pay from the savings we actually find.
+Our **Bill & Vendor Cost Audit** does exactly that. You pay a flat fee for the review, and beyond that we only earn when you actually save.
 
 ## Bills and Contracts We Review
 - **Merchant / credit card processing**
@@ -243,15 +243,19 @@ Our **Bill & Vendor Cost Audit** does exactly that, and you only pay from the sa
 3. **Negotiate.** With your approval, we work with your vendors to lower rates, cancel what you don't need, and recover billing errors.
 4. **Verify.** We confirm the new rates on your next bills and give you a savings summary and a renewal calendar.
 
-## No Savings, No Fee
-You pay a share of the verified savings, billed as the savings show up on your bills. If we don't find savings, you owe nothing. We never switch a vendor without your approval.`,
+## How Pricing Works
+- **Review fee:** a flat fee for the audit, set by how many bills and vendors we review. You'll know it before we start.
+- **Savings share:** 25% of the savings we verify on your actual bills, for the first 12 months. You keep 75% from day one, and 100% after that.
+- **How to pay the savings share:** monthly as the savings show up, every 6 months, or all 12 months up front with a 5% discount.
+
+We never switch a vendor without your approval.`,
     faqs: [
       { q: "How much can a bill audit save?", a: "It depends on your spend and how long it's been since your contracts were reviewed. Merchant processing, telecom and waste services are often where we find the most." },
       { q: "Will you switch my vendors?", a: "Only with your approval. In many cases we're able to lower your costs with your current vendors." },
-      { q: "What does it cost?", a: "Nothing up front. You pay a percentage of the savings we verify on your actual bills. No savings, no fee." },
+      { q: "What does it cost?", a: "A flat review fee, plus 25% of the savings we verify on your actual bills for the first 12 months. Pay that share monthly, every 6 months, or up front with a 5% discount." },
     ],
     seoTitle: "Bill Audit & Vendor Cost Reduction in Chattanooga, TN",
-    seoDescription: "Cut recurring business costs: merchant processing, telecom, software, waste, utilities and more. Chattanooga-based bill audits. No savings, no fee.",
+    seoDescription: "Cut recurring business costs: merchant processing, telecom, software, waste, utilities and more. Chattanooga-based bill audits: flat review fee plus a share of verified savings.",
   },
   {
     slug: "process-mapping-sops",
@@ -386,7 +390,7 @@ export const defaultLocal: LocalContent = {
 **Selah Consulting** is a Chattanooga business consultant focused on one thing: helping local businesses keep more of what they earn.
 
 ## How We Help Local Businesses
-- **Cost reduction:** we audit recurring bills and vendor contracts, from merchant processing and telecom to waste, utilities and software, and negotiate better rates. No savings, no fee.
+- **Cost reduction:** we audit recurring bills and vendor contracts, from merchant processing and telecom to waste, utilities and software, and negotiate better rates. A flat review fee, then we only earn when you save.
 - **Operational efficiency:** we spend time on-site, learn how work really gets done, and find where time and money are leaking.
 - **Process improvement:** we map and document your key processes so your business runs the same way every time.
 - **Clear recommendations:** every engagement ends with a prioritized, costed plan, and we can help you carry it out.
