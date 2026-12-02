@@ -128,7 +128,7 @@ export const defaultHome: HomeContent = {
   heroAccent: "your operations.",
   heroText: "Selah helps struggling and growing businesses in Chattanooga and beyond uncover the inefficiencies and overcharges eating their margins, then builds a clear plan to fix them. Turn insight into action.",
   heroButton: "Book a Free Consultation",
-  heroBullets: ["Locally owned in Chattanooga", "Vendor-neutral, no referral fees", "Bill audits: you keep 75% of the savings"],
+  heroBullets: ["Locally owned in Chattanooga", "Vendor-neutral, no referral fees", "Bill audits: we only earn when you save"],
   painsEyebrow: "Sound Familiar?",
   painsTitle: "Working harder isn't fixing the bottom line.",
   painsText: "Most margin problems aren't effort problems. They come from small leaks in processes, bills and systems that nobody has had time to look at. That's what we look at.",
