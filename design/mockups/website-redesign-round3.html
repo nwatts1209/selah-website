@@ -30,6 +30,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
    --hfont:Cinzel,Georgia,serif;--htrans:none;--hls:.01em;--hlh:1.12;--hw:600}
 .S .h{font-family:var(--hfont);text-transform:var(--htrans);letter-spacing:var(--hls);line-height:var(--hlh);font-weight:var(--hw)}
 .S .mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+.S.E .mono{font-size:13px;letter-spacing:.1em;font-weight:600}
+.S.E .ccard h3,.S.E .feat h4,.S.E .blog h4{font-size:21px;line-height:1.15}.S.E .card h3{font-size:24px}.S.E .stp h4{font-size:21px}
+.S.E .hero p{font-size:clamp(17px,1.5vw,21px);line-height:1.6}
 .S .eb{display:flex;align-items:center;gap:12px;color:var(--acc)}.S .eb::before{content:"";width:26px;height:2px;background:currentColor}
 .S .light .eb{color:#A8691B}.S.E .light .eb{color:#8C6A2C}
 .S .center{text-align:center}.S .center .eb{justify-content:center}.S .center .lead{margin-inline:auto}
@@ -38,7 +41,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .S .light{background:var(--white)}.S .cream{background:var(--cream)}
 .S .sec{padding:clamp(64px,8vw,104px) 0;position:relative;overflow:hidden}
 .S .h2{font-size:clamp(36px,4.8vw,64px);margin:14px 0 16px}
-.S.E .h2{font-size:clamp(32px,3.8vw,48px)}
+.S.E .h2{font-size:clamp(30px,3.4vw,40px);line-height:1.15}
 .S .lead{font-size:17.5px;line-height:1.65;color:var(--mut);max-width:56ch}
 .S .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s}
 .S .btn:hover{transform:translateY(-1px)}
@@ -59,7 +62,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .S .hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:center;position:relative}
 @media (max-width:980px){.S .hgrid{grid-template-columns:1fr}}
 .S h1{font-size:clamp(46px,6.4vw,88px);margin:18px 0 22px;max-width:13ch}
-.S.E h1{font-size:clamp(40px,5vw,66px);max-width:15ch}
+.S.E h1{font-size:clamp(38px,4.6vw,60px);line-height:1.15;max-width:16ch}
 .S .hero p{font-size:clamp(16px,1.4vw,18.5px);line-height:1.65;color:var(--dmut);max-width:54ch;margin:0 0 28px}
 .S .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .S .ticks{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:#d9d3c8}.S .ticks span::before{content:"✓ ";color:var(--acc);font-weight:800}
@@ -199,14 +202,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 </style>
 
 <div class="mk" role="tablist" aria-label="Website Designs"><b>Round 3</b>
-  <button role="tab" data-t="D" class="on">D · Ember Refined</button><button role="tab" data-t="E">E · Classic Ember</button>
+  <button role="tab" data-t="E" class="on">E · Classic Ember</button><button role="tab" data-t="D">D · Ember Refined (Bold Font)</button>
   <small id="mkNote"></small>
 </div>
-<div class="S D" id="site"></div>
+<div class="S E" id="site"></div>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const NOTE={D:"Ember, calmed down: Anton headlines, warm glow, light and dark sections like today's site",E:"Today's professional look (Cinzel, navy, white, cream) with Ember's best pieces"};
+const NOTE={D:"Ember, calmed down: Anton headlines, warm glow, light and dark sections like today's site",E:"Your current site's fonts (Cinzel headings, Inter text) and colors, with Ember's best pieces"};
 const PAINS=["Revenue is up, but profit isn't keeping pace","Your team is always busy, yet work still slips through the cracks","Bills and vendor contracts keep creeping up and nobody has time to check them","Processes live in people's heads instead of on paper","You pay for software that overlaps, or that nobody really uses","You know something needs to change, but not where to start"];
 const STEPS=[["Listen","A free conversation about your business, your goals, and what's keeping you up at night."],["Discover","We gather the data: bills, contracts, workflows, and time with the people doing the work."],["Analyze","We benchmark, quantify every finding, and separate quick wins from bigger moves."],["Act","You get a clear, prioritized plan. We can help you carry it out and make it stick."]];
 const SVC=[
@@ -337,5 +340,5 @@ function wire(){
   $$(".rv").forEach(el=>io.observe(el));
 }
 $$(".mk button").forEach(b=>b.onclick=()=>{$$(".mk button").forEach(x=>x.classList.toggle("on",x===b));$("#mkNote").textContent=NOTE[b.dataset.t];render(b.dataset.t);scrollTo(0,0);});
-$("#mkNote").textContent=NOTE.D;render("D");
+$("#mkNote").textContent=NOTE.E;render("E");
 </script>
