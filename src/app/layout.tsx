@@ -3,6 +3,7 @@ import { Cinzel, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/Header";
+import Reveal from "@/components/Reveal";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { getHome, getServices, getSettings } from "@/lib/content";
@@ -51,11 +52,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     ...(sameAs.length ? { sameAs } : {}),
   };
   return (
-    <html lang="en" className={`${inter.variable} ${cinzel.variable} ${jbm.variable}`}>
+    <html lang="en" className={`${inter.variable} ${cinzel.variable} ${jbm.variable}`} suppressHydrationWarning>
       <body>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
         <main id="main">{children}</main>
+        <Reveal />
         <Footer />
         <JsonLd data={org} />
         <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: s.businessName, publisher: { "@id": `${site.url}/#business` } }} />

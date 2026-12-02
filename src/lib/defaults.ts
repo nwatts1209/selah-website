@@ -49,6 +49,8 @@ export type HomeContent = {
   why: Tile[];
   faqTitle: string;
   faqs: Faq[];
+  tickerWords: string[]; // the slow scrolling band under the hero
+  orbit: Tile[]; // the four cards floating around the lion (title + short detail)
 };
 
 export type Service = {
@@ -58,6 +60,10 @@ export type Service = {
   icon: IconName;
   summary: string;
   bestFor: string;
+  tag: string; // short label on the photo, e.g. "On-site · 4–6 weeks"
+  photo: string; // photo path, e.g. /photos/efficiency.jpg
+  lookAt: string[]; // "What we look at"
+  howItWorks: string[]; // "How it works"
   outcomes: string[];
   deliverables: string[];
   duration: string;
@@ -172,6 +178,13 @@ export const defaultHome: HomeContent = {
     { q: "How much does it cost?", a: "The first consultation is free. Bill and vendor cost audits have a review fee for each bill we review, plus a share of the savings we verify for a set period, so most of what we earn depends on saving you money. Other services are quoted as a fixed fee up front, so there are no surprises." },
     { q: "How long does an engagement take?", a: "Most engagements run between two and ten weeks depending on the service and the size of your business. You'll get quick wins along the way, not just at the end." },
   ],
+  tickerWords: ["Merchant Processing", "Telecom", "Software Seats", "Workflows", "Handoffs", "Vendor Contracts", "Job Costing", "Waste & Recycling", "SOPs", "Utilities"],
+  orbit: [
+    { title: "Overlapping software", text: "3 tools doing 1 job" },
+    { title: "Card processing", text: "Fees creeping up" },
+    { title: "Double data entry", text: "Hours every week" },
+    { title: "Clear 30/60/90 plan", text: "Quick wins first" },
+  ],
 };
 
 export const defaultServices: Service[] = [
@@ -182,6 +195,10 @@ export const defaultServices: Service[] = [
     icon: "ops",
     summary: "An on-site look at how your business actually runs, with a prioritized plan to save time and money.",
     bestFor: "Owner-led businesses with 10–150 employees that feel busy but not efficient: field service, trades, multi-location offices and more.",
+    tag: "On-site · 4–6 weeks",
+    photo: "/photos/efficiency.jpg",
+    lookAt: ["Workflows & handoffs", "Where time goes", "Job & customer margins", "Systems & tools"],
+    howItWorks: ["Kickoff & intake", "1–2 days on site", "Staff interviews", "Analysis & report"],
     outcomes: ["A clear picture of where time and money leak", "Prioritized, costed recommendations", "Quick wins you can act on in 30 days"],
     deliverables: ["Findings report", "Recommendations with savings estimates", "30/60/90-day action plan", "Findings presentation"],
     duration: "4–6 Weeks",
@@ -219,6 +236,10 @@ We're local, independent and vendor-neutral. We don't sell software and we don't
     icon: "bills",
     summary: "We review every recurring bill and vendor contract, find errors and overcharges, and negotiate better rates and service.",
     bestFor: "Businesses spending $5k+ a month across telecom, merchant processing, software, waste, utilities, insurance and leases.",
+    tag: "Bills & contracts",
+    photo: "/photos/bills.jpg",
+    lookAt: ["Merchant processing", "Telecom & internet", "Software & SaaS", "Waste, utilities, leases"],
+    howItWorks: ["Share 3 months of bills", "Line-by-line review", "Negotiate (your OK)", "Verify on new bills"],
     outcomes: ["Lower recurring costs", "Better service for the same or less money", "Cleaned-up contracts and auto-renewals"],
     deliverables: ["Vendor and contract inventory", "Savings summary report", "Renewal calendar"],
     duration: "6–10 Weeks",
@@ -264,6 +285,10 @@ We never switch a vendor without your approval.`,
     icon: "process",
     summary: "We map how work really gets done, fix the bottlenecks, and write the procedures your team follows.",
     bestFor: "Teams with inconsistent results, tribal knowledge, or a growth push coming.",
+    tag: "Process",
+    photo: "/photos/process.jpg",
+    lookAt: ["Who does what", "Handoffs & bottlenecks", "Repeat mistakes", "Training gaps"],
+    howItWorks: ["Shadow the work", "Map it", "Write it", "Train the team"],
     outcomes: ["Documented, repeatable processes", "Faster onboarding of new hires", "Fewer handoff mistakes"],
     deliverables: ["Current and future-state process maps", "Written SOPs", "Rollout checklist"],
     duration: "3–5 Weeks",
@@ -299,6 +324,10 @@ Quoting and estimating, job scheduling and dispatch, customer onboarding, purcha
     icon: "tech",
     summary: "A vendor-neutral review of the software you pay for: what overlaps, what is missing, and what to do next.",
     bestFor: "Businesses with 5+ software subscriptions or a system that no longer fits.",
+    tag: "Software",
+    photo: "/photos/software.jpg",
+    lookAt: ["Every subscription", "Seats vs. real users", "Overlap", "Fit for how you work"],
+    howItWorks: ["Collect logins & bills", "Usage check", "Team input", "Recommendations"],
     outcomes: ["Fewer, better-fit tools", "Lower software spend", "A clear roadmap"],
     deliverables: ["Software inventory", "Recommendations", "12-month roadmap"],
     duration: "2–4 Weeks",
@@ -332,6 +361,10 @@ We don't resell software or take referral fees from vendors, so our advice is un
     icon: "implement",
     summary: "Hands-on help putting recommendations into place, so the changes actually stick.",
     bestFor: "Clients who finished an audit and want help making changes happen.",
+    tag: "Follow-through",
+    photo: "/photos/implement.jpg",
+    lookAt: ["Rollout plan", "Owners & deadlines", "Adoption", "Results"],
+    howItWorks: ["Prioritize", "Roll out", "Train", "Measure"],
     outcomes: ["Recommendations actually implemented", "Accountability and regular check-ins"],
     deliverables: ["Weekly check-ins", "Vendor and staff coordination", "Monthly progress report"],
     duration: "1–3 Months",

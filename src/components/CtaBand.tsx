@@ -7,6 +7,7 @@ export default async function CtaBand({ title, text }: { title?: string; text?: 
   const s = await getSettings();
   return (
     <section className="section dark deep cta-band">
+      <div className="h-fphoto" aria-hidden="true" />
       <Topo />
       <div className="wrap">
         <span className="eyebrow">{s.ctaEyebrow}</span>

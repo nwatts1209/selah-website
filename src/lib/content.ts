@@ -2,6 +2,11 @@ import { cache } from "react";
 import { defaults, type AboutContent, type ContentKey, type HomeContent, type LocalContent, type Service, type SiteSettings } from "./defaults";
 import { sbSelect } from "./supabase";
 
+const blankService: Service = {
+  slug: "", visible: true, name: "", icon: "ops", summary: "", bestFor: "", tag: "", photo: "", lookAt: [], howItWorks: [],
+  outcomes: [], deliverables: [], duration: "", pricing: "", body: "", faqs: [], seoTitle: "", seoDescription: "",
+};
+
 type Row = { key: ContentKey; data: unknown };
 
 // One request per page render for all content; cached for 60s and refreshed instantly when the portal saves (tag "content").
@@ -35,7 +40,8 @@ export async function getServices(includeHidden = false): Promise<Service[]> {
   const list = Array.isArray(raw) && raw.length ? (raw as Partial<Service>[]) : defaults.services;
   return list
     .filter((s): s is Partial<Service> & { slug: string; name: string } => !!s && typeof s.slug === "string" && /^[a-z0-9-]+$/.test(s.slug) && typeof s.name === "string")
-    .map((s) => merge({ ...defaults.services[0], body: "", faqs: [], outcomes: [], deliverables: [], seoTitle: "", seoDescription: "", visible: true }, s))
+    // Fields a saved service doesn't have yet come from the matching built-in service (same slug), else blank.
+    .map((s) => merge(defaults.services.find((d) => d.slug === s.slug) ?? { ...blankService, slug: s.slug }, s))
     .filter((s) => includeHidden || s.visible !== false);
 }
 export async function getService(slug: string) { return (await getServices()).find((s) => s.slug === slug) ?? null; }

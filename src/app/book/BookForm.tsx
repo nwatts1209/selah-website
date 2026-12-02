@@ -1,11 +1,16 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { submitInquiry, type BookState } from "./actions";
 import { interestOptions, sizeOptions } from "@/lib/site";
 import { Calendar, Check } from "@/components/Icons";
 
 export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
   const [state, action, pending] = useActionState<BookState, FormData>(submitInquiry, { ok: false });
+  // Topics picked on the homepage arrive as ?interest=A,B and start ticked.
+  useEffect(() => {
+    const picked = new URLSearchParams(window.location.search).get("interest")?.split(",") ?? [];
+    document.querySelectorAll<HTMLInputElement>('input[name="interests"]').forEach((el) => { if (picked.includes(el.value)) el.checked = true; });
+  }, []);
 
   if (state.ok) {
     return (

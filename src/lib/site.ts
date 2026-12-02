@@ -20,3 +20,9 @@ export const interestOptions = [
 ];
 
 export const sizeOptions = ["1–9", "10–24", "25–49", "50–149", "150+"];
+
+// Homepage "leak meter" illustration: roughly this many dollars per person per year, for these team sizes.
+export const leak = { perPersonYear: 1500, sizes: [10, 25, 50, 100] };
+
+// Colored dots for the four cards floating around the lion (in order).
+export const orbitColors = ["#FF7A6B", "#E7C27A", "#8E9BFF", "#3FD0C9"];
