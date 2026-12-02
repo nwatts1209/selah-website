@@ -11,3 +11,4 @@ All from StockSnap (stocksnap.io), released under CC0: free for commercial use, 
 - hands.jpg: Tools People (https://stocksnap.io/photo/tools-people-ERNYCFWP8I)
 - teamroom.jpg: Conferenceroom Meeting (https://stocksnap.io/photo/conferenceroom-meeting-GVUWVKUHZE)
 - calc.jpg: Calculator Numbers (https://stocksnap.io/photo/calculator-numbers-Y2GUBQIPXD)
+- chattanooga.jpg: Aerial of Walnut Street Bridge, riverfront and Lookout Mountain. Provided by Nathan; confirm usage rights before going live.
