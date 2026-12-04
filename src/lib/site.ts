@@ -25,3 +25,6 @@ export const sizeOptions = ["1–9", "10–24", "25–49", "50–149", "150+"];
 // Homepage "leak meter" illustration: roughly this many dollars per person per year, for these team sizes.
 export const leak = { perPersonYear: 1500, sizes: [10, 25, 50, 100] };
 
+
+// Blog cards (home page and Insights) use these photos in order, since posts have no image of their own yet.
+export const blogPhotos = ["/photos/consult.jpg", "/photos/efficiency.jpg", "/photos/calc.jpg"];

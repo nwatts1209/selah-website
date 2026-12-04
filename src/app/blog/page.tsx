@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Topo from "@/components/Topo";
 import CtaBand from "@/components/CtaBand";
+import PageFx from "@/components/pages/PageFx";
+import PostList from "@/components/pages/PostList";
 import { formatDate, listPosts } from "@/lib/blog";
+import { blogPhotos } from "@/lib/site";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -13,35 +14,27 @@ export const metadata: Metadata = {
 
 export default async function Blog() {
   const posts = await listPosts();
+  const cards = posts.map((p, k) => ({
+    slug: p.slug, title: p.title, excerpt: p.excerpt, category: p.category,
+    meta: `${formatDate(p.published_at)}${p.read_minutes ? ` · ${p.read_minutes} min read` : ""}`,
+    photo: blogPhotos[k % blogPhotos.length],
+  }));
   return (
-    <>
-      <section className="dark page-hero">
-        <Topo />
-        <div className="wrap">
+    <div className="pg">
+      <PageFx />
+      <section className="dark page-hero" data-ink>
+        <div className="wrap rv">
           <span className="eyebrow">Insights</span>
-          <h1>Practical ideas for healthier margins.</h1>
+          <h1>Practical ideas for <em>healthier margins.</em></h1>
           <p className="lead">Short, useful reads on operations, costs and running a better business.</p>
         </div>
       </section>
       <section className="section">
         <div className="wrap">
-          {posts.length === 0 ? (
-            <div className="empty">New articles are on the way. Check back soon.</div>
-          ) : (
-            <div className="grid g3">
-              {posts.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className="card post-card">
-                  {p.category && <span className="cat">{p.category}</span>}
-                  <h3>{p.title}</h3>
-                  <p>{p.excerpt}</p>
-                  <span className="by">{formatDate(p.published_at)}{p.read_minutes ? ` · ${p.read_minutes} min read` : ""}</span>
-                </Link>
-              ))}
-            </div>
-          )}
+          {cards.length === 0 ? <div className="empty">New articles are on the way. Check back soon.</div> : <PostList posts={cards} />}
         </div>
       </section>
       <CtaBand />
-    </>
+    </div>
   );
 }

@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Topo from "@/components/Topo";
 import CtaBand from "@/components/CtaBand";
 import Faqs from "@/components/Faqs";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { Arrow, Calendar, Check, TileIcon } from "@/components/Icons";
+import PageFx from "@/components/pages/PageFx";
+import LeakSlider from "@/components/pages/LeakSlider";
+import { Arrow, Check } from "@/components/Icons";
 import { getService, getServices, getSettings } from "@/lib/content";
 import { md } from "@/lib/markdown";
+import { accent, enhanceProse } from "@/lib/prose";
 import { site } from "@/lib/site";
 
 export const revalidate = 300;
 export const dynamicParams = true;
 type Props = { params: Promise<{ slug: string }> };
+
+// The "What could be leaking?" slider only belongs on the bill audit page.
+const SLIDER_ON = "bill-vendor-cost-audit";
 
 export async function generateStaticParams() {
   return (await getServices()).map((s) => ({ slug: s.slug }));
@@ -34,23 +39,33 @@ export default async function ServicePage({ params }: Props) {
   const [x, s, all] = await Promise.all([getService((await params).slug), getSettings(), getServices()]);
   if (!x) notFound();
   const others = all.filter((o) => o.slug !== x.slug);
+  const { html } = enhanceProse(md(x.body));
+  // Split the body into the intro (before the first heading) and the rest, so the slider can sit between them.
+  const cut = html.indexOf("<h2");
+  const intro = cut > 0 ? html.slice(0, cut) : "";
+  const rest = cut > 0 ? html.slice(cut) : html;
+  const [h1a, h1b] = accent(x.name);
   return (
-    <>
-      <section className="dark page-hero">
-        <Topo />
-        <div className="wrap">
+    <div className="pg">
+      <PageFx />
+      <section className="dark page-hero" data-ink>
+        <div className="wrap rv">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link>/<Link href="/services">Services</Link>/<span>{x.name}</span></nav>
           <span className="eyebrow">{s.city}, {s.region} · {x.duration}</span>
-          <h1>{x.name}</h1>
+          <h1>{h1a} <em>{h1b}</em></h1>
           <p className="lead">{x.summary}</p>
-          <div className="btn-row" style={{ marginTop: 26 }}><Link href="/book" className="btn primary shimmer"><Calendar /> Book a Free Consultation</Link></div>
+          <div className="btn-row" style={{ marginTop: 26 }}><Link href="/book" className="btn primary shimmer">Book a Free Consultation</Link></div>
         </div>
       </section>
 
       <section className="section white">
         <div className="wrap svc-layout">
-          <article className="prose" dangerouslySetInnerHTML={{ __html: md(x.body) }} />
-          <aside className="svc-side">
+          <article className="prose">
+            {intro && <div className="rv" dangerouslySetInnerHTML={{ __html: intro }} />}
+            {x.slug === SLIDER_ON && <LeakSlider />}
+            <div className="rv" dangerouslySetInnerHTML={{ __html: rest }} />
+          </article>
+          <aside className="svc-side rv">
             {x.bestFor && <div className="box"><h4>Best For</h4><p style={{ margin: 0 }}>{x.bestFor}</p></div>}
             {x.outcomes.length > 0 && <div className="box"><h4>What You Get</h4><ul className="checks">{x.outcomes.map((o) => (<li key={o}><Check />{o}</li>))}</ul></div>}
             {x.deliverables.length > 0 && <div className="box"><h4>Deliverables</h4><ul className="checks">{x.deliverables.map((o) => (<li key={o}><Check />{o}</li>))}</ul></div>}
@@ -68,13 +83,12 @@ export default async function ServicePage({ params }: Props) {
       {others.length > 0 && (
         <section className="section">
           <div className="wrap">
-            <div className="section-head"><span className="eyebrow">Related Services</span><h2>Other ways we help</h2></div>
-            <div className="grid g4">
+            <div className="section-head rv"><span className="eyebrow">Related Services</span><h2>Other ways <em>we help</em></h2></div>
+            <div className="grid g4 rv">
               {others.map((o) => (
-                <Link key={o.slug} href={`/services/${o.slug}`} className="card post-card">
-                  <div className="icon-badge"><TileIcon name={o.icon} /></div>
-                  <h3 style={{ fontSize: 19 }}>{o.name}</h3>
-                  <span className="card-link">Learn more <Arrow width={16} height={16} /></span>
+                <Link key={o.slug} href={`/services/${o.slug}`} className="card p-rel">
+                  {o.photo && <div className="im" style={{ backgroundImage: `url(${o.photo})` }} />}
+                  <div className="bd"><h3>{o.name}</h3><span className="card-link">Learn more <Arrow width={16} height={16} /></span></div>
                 </Link>
               ))}
             </div>
@@ -88,6 +102,6 @@ export default async function ServicePage({ params }: Props) {
         areaServed: s.serviceAreas.map((a) => ({ "@type": "Place", name: a })),
       }} />
       <Breadcrumbs items={[{ name: "Services", path: "/services" }, { name: x.name, path: `/services/${x.slug}` }]} />
-    </>
+    </div>
   );
 }

@@ -8,11 +8,11 @@ export default function Faqs({ title = "Common Questions", faqs, eyebrow = "FAQ"
   return (
     <section className="section white">
       <div className="wrap faq-wrap">
-        <div className="section-head center">
+        <div className="section-head center rv">
           <span className="eyebrow">{eyebrow}</span>
-          <h2>{title}</h2>
+          <h2>{title.includes(": ") ? (<>{title.slice(0, title.indexOf(": ") + 1)} <em>{title.slice(title.indexOf(": ") + 2)}</em></>) : title}</h2>
         </div>
-        <div className="faqs">
+        <div className="faqs rv">
           {list.map((f) => (
             <details key={f.q}>
               <summary>{f.q}<Plus /></summary>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Faqs from "@/components/Faqs";
-import { Arrow, Calendar } from "@/components/Icons";
+import { Arrow } from "@/components/Icons";
 import LeakMeter from "@/components/home/LeakMeter";
 import ServiceTabs from "@/components/home/ServiceTabs";
 import StepsPath from "@/components/home/StepsPath";
@@ -14,7 +14,7 @@ import IntroRing, { introScript } from "@/components/home/IntroRing";
 import "./home.css";
 import { listPosts, formatDate } from "@/lib/blog";
 import { getHome, getServices, getSettings } from "@/lib/content";
-import { site } from "@/lib/site";
+import { blogPhotos, site } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -23,8 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: h.seoTitle }, description: h.seoDescription, alternates: { canonical: "/" } };
 }
 
-// Blog cards without their own image get one of these, in order.
-const blogPhotos = ["/photos/consult.jpg", "/photos/efficiency.jpg", "/photos/calc.jpg"];
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default async function Home() {
@@ -44,7 +42,7 @@ export default async function Home() {
             <h1>{h.heroTitle} <em>{h.heroAccent}</em></h1>
             <p className="lead">{h.heroText}</p>
             <div className="btn-row">
-              <Link href="/book" className="btn primary"><Calendar /> {h.heroButton}</Link>
+              <Link href="/book" className="btn primary">{h.heroButton}</Link>
               <Link href="#services" className="btn ghost-dark">Explore Services <Arrow /></Link>
             </div>
             <div className="h-ticks">{h.heroBullets.map((b) => (<span key={b}>{b}</span>))}</div>

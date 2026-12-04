@@ -416,7 +416,7 @@ export const defaultAbout: AboutContent = {
 export const defaultLocal: LocalContent = {
   seoTitle: "Business Consultant in Chattanooga, TN | Selah Consulting",
   seoDescription: "Chattanooga business consultant helping local companies cut costs, fix inefficient operations and improve margins. Serving Hamilton County and North Georgia.",
-  heroTitle: "Business consulting for Chattanooga businesses.",
+  heroTitle: "Consulting for Chattanooga businesses.",
   heroText: "Locally based, independent and vendor-neutral. We help Chattanooga-area business owners find the inefficiencies and overcharges eating their margins, and build a clear plan to fix them.",
   body: `Chattanooga has a strong community of owner-led businesses: contractors and trades, manufacturers, logistics companies, medical and professional offices, restaurants, and family businesses that have grown over generations. Many have grown faster than their processes, systems and vendor contracts.
 

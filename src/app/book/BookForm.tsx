@@ -2,7 +2,7 @@
 import { useActionState, useEffect } from "react";
 import { submitInquiry, type BookState } from "./actions";
 import { interestOptions, sizeOptions } from "@/lib/site";
-import { Calendar, Check } from "@/components/Icons";
+import { Check } from "@/components/Icons";
 
 export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
   const [state, action, pending] = useActionState<BookState, FormData>(submitInquiry, { ok: false });
@@ -19,7 +19,7 @@ export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
         <h2>Thank you{state.firstName ? `, ${state.firstName}` : ""}!</h2>
         <p className="lead" style={{ margin: "0 auto 24px" }}>We&apos;ve received your request and will reach out within one business day to confirm a time for your free consultation.</p>
         {bookingUrl && (
-          <a className="btn primary" href={bookingUrl} target="_blank" rel="noopener noreferrer"><Calendar /> Pick a Time Now</a>
+          <a className="btn primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">Pick a Time Now</a>
         )}
       </div>
     );
@@ -57,7 +57,7 @@ export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
         <div className="hp" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       </div>
       <div className="form-foot">
-        <button className="btn primary shimmer" type="submit" disabled={pending}><Calendar /> {pending ? "Sending…" : "Request My Free Consultation"}</button>
+        <button className="btn primary shimmer" type="submit" disabled={pending}>{pending ? "Sending…" : "Request My Free Consultation"}</button>
         <small>We never share your information.</small>
       </div>
     </form>
