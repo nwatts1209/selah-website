@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Brand from "./Brand";
 import { Close, Menu } from "./Icons";
-import { nav } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
 export default function Header() {
   const path = usePathname();
@@ -24,6 +24,7 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
+          <a href={site.portalUrl} className="nav-login">Client Login</a>
           <Link href="/book" className="btn primary">Free Consultation</Link>
         </nav>
       </div>

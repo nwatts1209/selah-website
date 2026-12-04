@@ -3,12 +3,18 @@ import Link from "next/link";
 import Faqs from "@/components/Faqs";
 import { Arrow, Calendar } from "@/components/Icons";
 import LeakMeter from "@/components/home/LeakMeter";
-import ServiceDeck from "@/components/home/ServiceDeck";
-import DrawPath from "@/components/home/DrawPath";
+import ServiceTabs from "@/components/home/ServiceTabs";
+import StepsPath from "@/components/home/StepsPath";
 import TopicChips from "@/components/home/TopicChips";
+import AuditFlow from "@/components/home/AuditFlow";
+import InkSmoke from "@/components/home/InkSmoke";
+import GoldStream from "@/components/home/GoldStream";
+import PainCheck from "@/components/home/PainCheck";
+import IntroRing, { introScript } from "@/components/home/IntroRing";
+import "./home.css";
 import { listPosts, formatDate } from "@/lib/blog";
 import { getHome, getServices, getSettings } from "@/lib/content";
-import { orbitColors, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -26,9 +32,12 @@ export default async function Home() {
   const words = h.tickerWords.length ? h.tickerWords : [];
   return (
     <div className="home">
-      {/* Hero: headline, leak meter, and the lion with its four floating cards */}
-      <section className="dark h-hero">
-        <div className="h-glow" aria-hidden="true" />
+      <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      <IntroRing />
+      <InkSmoke />
+      <GoldStream />
+      {/* Hero: headline, leak meter, and a live sample audit (its labels are the four "orbit" cards) */}
+      <section className="dark h-hero" data-ink>
         <div className="wrap h-hgrid">
           <div>
             <span className="eyebrow">{h.heroEyebrow}</span>
@@ -41,13 +50,7 @@ export default async function Home() {
             <div className="h-ticks">{h.heroBullets.map((b) => (<span key={b}>{b}</span>))}</div>
             <LeakMeter />
           </div>
-          <div className="h-orb" aria-hidden="true">
-            <span className="ring" /><span className="ring r2" /><span className="ring r3" /><span className="planet"><i /></span>
-            <div className="core"><span className="lion" /></div>
-            {h.orbit.slice(0, 4).map((c, k) => (
-              <div key={c.title} className={`chip c${k + 1}`} style={{ ["--c" as string]: orbitColors[k] }}><b><i />{c.title}</b>{c.text}</div>
-            ))}
-          </div>
+          <AuditFlow cards={h.orbit} />
         </div>
       </section>
 
@@ -80,8 +83,7 @@ export default async function Home() {
 
       {/* Services deck */}
       <section className="dark section h-svc" id="services">
-        <div className="h-glow soft" aria-hidden="true" />
-        <ServiceDeck services={services} eyebrow="Our Services" title="How we can" accent="help." text="Pick a service to see what we look at, what you get, and how it works." />
+        <ServiceTabs services={services} eyebrow="Our Services" title="How we can" accent="help." text="Pick a service to see what we look at, what you get, and how it works." />
       </section>
 
       {/* Why Selah */}
@@ -91,7 +93,7 @@ export default async function Home() {
             <div className="tile t1"><small>Typical engagement</small><b>2–10</b><small>weeks, with quick wins along the way</small></div>
             <div className="tile t2"><small>Referral fees we take</small><b>$0</b><small>We&apos;re on your side of the table</small></div>
             <div className="tile t3"><small>Your plan</small><b>30/60/90</b><small>day action plan, costed and prioritized</small></div>
-            <div className="sticker">Vendor<br />Neutral</div>
+            <div className="sticker"><span className="lion" />Vendor<br />Neutral</div>
           </div>
           <div className="rv">
             <span className="eyebrow">{h.whyEyebrow}</span>
@@ -105,31 +107,26 @@ export default async function Home() {
       </section>
 
       {/* Sound familiar? */}
-      <section className="section white">
+      <section className="dark section h-fam">
         <div className="wrap h-pgrid">
           <div className="rv">
             <span className="eyebrow">{h.painsEyebrow}</span>
             <h2>{h.painsTitle}</h2>
             <p className="lead">{h.painsText}</p>
-            <div className="h-pphoto" role="img" aria-label="Hands at work on a job" />
           </div>
-          <div className="h-plist">{h.pains.map((p) => (<div className="rv" key={p}>{p}</div>))}</div>
+          <div className="rv"><PainCheck pains={h.pains} /></div>
         </div>
       </section>
 
       {/* How it works */}
-      <section className="dark section">
-        <div className="h-glow soft" aria-hidden="true" />
+      <section className="section white">
         <div className="wrap">
           <div className="section-head center rv">
             <span className="eyebrow">{h.stepsEyebrow}</span>
             <h2>{h.stepsTitle}</h2>
             <p className="lead">{h.stepsText}</p>
           </div>
-          <DrawPath />
-          <div className="h-stp">
-            {h.steps.map((st, i) => (<div className="rv" key={st.title}><b>{pad(i + 1)}</b><h3>{st.title}</h3><p>{st.text}</p></div>))}
-          </div>
+          <div className="rv"><StepsPath steps={h.steps} /></div>
         </div>
       </section>
 
@@ -175,9 +172,7 @@ export default async function Home() {
       )}
 
       {/* Final call to action */}
-      <section className="dark section h-final">
-        <div className="h-fphoto" aria-hidden="true" />
-        <div className="h-glow" aria-hidden="true" />
+      <section className="dark section h-final" data-ink>
         <div className="wrap center rv">
           <span className="eyebrow">{s.ctaEyebrow}</span>
           <h2>{s.ctaTitle}</h2>
