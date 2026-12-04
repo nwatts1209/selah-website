@@ -155,3 +155,6 @@
 
 /* Keep the footer above the fixed smoke layer */
 .ftr { position: relative; z-index: 2; }
+
+/* Give the sample-audit window enough width for the side-by-side layout on laptops */
+@media (min-width: 981px) { .home .h-hgrid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 40px; } }
