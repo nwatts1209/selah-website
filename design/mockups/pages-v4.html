@@ -273,7 +273,10 @@ main section,main .tick{position:relative;z-index:1}
 @media(max-width:860px){.ftr .cols{grid-template-columns:1fr 1fr}.ftr .cols>:first-child{grid-column:1/-1}}
 
 /* mockup controls (not part of the site) */
-.mbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(11,18,34,.94);border:1px solid rgba(197,160,89,.45);box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+.mbar{position:relative;z-index:70;display:flex;align-items:center;gap:4px;padding:6px var(--gutter);background:#05080F;border-bottom:1px solid rgba(197,160,89,.45);overflow-x:auto;scrollbar-width:none}
+.mbar::-webkit-scrollbar{display:none}
+.mbar>*{flex:none}
+.mbar .lbl{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-right:8px;white-space:nowrap}
 .mbar button{min-height:34px;padding:0 12px;border-radius:99px;border:0;background:transparent;color:var(--on-navy-muted);font:600 12.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .mbar button[aria-pressed=true]{background:var(--gold);color:#1A1208}
 .mbar .sep{width:1px;background:rgba(255,255,255,.15);margin:4px 2px}
@@ -282,12 +285,16 @@ main section,main .tick{position:relative;z-index:1}
 body.notes .note{display:block}
 .page{display:none}.page.cur{display:block}
 @media(prefers-reduced-motion:reduce){.rv,.words span{opacity:1;filter:none;transform:none;transition:none}.lionbox img,.lionbox .r{animation:none}html{scroll-behavior:auto}}
-@media(max-width:620px){.mbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.mbar button{padding:0 9px;font-size:12px}}
+@media(max-width:620px){.mbar button{padding:0 9px;font-size:12px}.mbar .lbl{display:none}}
 </style>
 
 <canvas id="ink" aria-hidden="true"></canvas>
 <div class="progress" id="prog"></div>
 
+<div class="mbar" role="group" aria-label="Mockup pages">
+ <span class="lbl">Mockup Pages</span>
+ <button data-go="services">Services</button><button data-go="service">Service Page</button><button data-go="local">Chattanooga</button><button data-go="about">About</button><button data-go="blog">Insights</button><button data-go="article">Article</button><span class="sep"></span><button id="nb" aria-pressed="false">Notes</button>
+</div>
 <header class="hdr">
  <div class="wrap">
   <a class="brand" data-go="home"><img src="PH_lion" alt=""><span><b>SELAH</b><small>Consulting</small></span></a>
@@ -319,7 +326,7 @@ body.notes .note{display:block}
      <nav class="rail" id="rail" aria-label="Services on this page"></nav>
      <div class="svlist" id="svlist"></div>
     </div>
-    <div class="notsure rv"><p>Not sure which one fits? That's what the free consultation is for.</p><div class="btn-row" style="justify-content:center"><a class="btn primary">📅 Book a Free Consultation</a></div></div>
+    <div class="notsure rv"><p>Not sure which one fits? That's what the free consultation is for.</p><div class="btn-row" style="justify-content:center"><a class="btn primary">Book a Free Consultation</a></div></div>
    </div>
   </section>
   <div data-cta></div>
@@ -334,7 +341,7 @@ body.notes .note{display:block}
     <span class="eyebrow">Chattanooga, TN · 6–10 Weeks</span>
     <h1>Bill &amp; Vendor <em>Cost Audit</em></h1>
     <p class="lead">We review every recurring bill and vendor contract, find errors and overcharges, and negotiate better rates and service.</p>
-    <div class="btn-row"><a class="btn primary">📅 Book a Free Consultation</a></div>
+    <div class="btn-row"><a class="btn primary">Book a Free Consultation</a></div>
    </div>
   </section>
   <section class="section white">
@@ -403,11 +410,11 @@ body.notes .note{display:block}
  <div class="page" id="p-local">
   <section class="dark phero lochero" data-ink>
    <div class="wrap rv">
-    <aside class="note"><b>Chattanooga · what changed</b>Same words. The top now sits over the Chattanooga riverfront photo already used on the home page.</aside>
+    <aside class="note"><b>Chattanooga · what changed</b>Title shortened from "Business consulting for Chattanooga businesses." Otherwise same words. The top now sits over the Chattanooga riverfront photo already used on the home page.</aside>
     <span class="eyebrow">Chattanooga, Tennessee</span>
-    <h1>Business consulting for <em>Chattanooga businesses.</em></h1>
+    <h1>Consulting for <em>Chattanooga businesses.</em></h1>
     <p class="lead">Locally based, independent and vendor-neutral. We help Chattanooga-area business owners find the inefficiencies and overcharges eating their margins, and build a clear plan to fix them.</p>
-    <div class="btn-row"><a class="btn primary">📅 Book a Free Consultation</a></div>
+    <div class="btn-row"><a class="btn primary">Book a Free Consultation</a></div>
    </div>
   </section>
   <section class="section white">
@@ -546,7 +553,7 @@ body.notes .note{display:block}
      <h2 id="a6"><span class="n">6</span>Insurance</h2><p>Policies that still reflect your headcount, fleet or revenue from three years ago.</p>
      <h2 id="a7"><span class="n">7</span>Equipment Leases</h2><p>Copiers and equipment leases that auto-renew at full price, and "evergreen" clauses that keep you paying after the equipment is paid off.</p>
      <div class="todo"><h2 id="a8">What To Do This Week</h2><p style="margin:0">Pull the last three statements for each of these categories and look for line items you cannot explain. If you find more than a couple, it is worth a deeper look.</p></div>
-     <div class="endcta"><p>Our Bill &amp; Vendor Cost Audit starts with a small review fee for each bill we look at. Beyond that, we only earn a share of the savings we actually verify, and you keep the rest. Book a free consultation and we will tell you where we would start.</p><a class="btn primary">📅 Book a Free Consultation</a></div>
+     <div class="endcta"><p>Our Bill &amp; Vendor Cost Audit starts with a small review fee for each bill we look at. Beyond that, we only earn a share of the savings we actually verify, and you keep the rest. Book a free consultation and we will tell you where we would start.</p><a class="btn primary">Book a Free Consultation</a></div>
     </article>
    </div>
   </section>
@@ -566,9 +573,6 @@ body.notes .note{display:block}
  </div>
 </footer>
 
-<div class="mbar" role="group" aria-label="Mockup pages">
- <button data-go="services">Services</button><button data-go="service">Service Page</button><button data-go="local">Chattanooga</button><button data-go="about">About</button><button data-go="blog">Insights</button><button data-go="article">Article</button><span class="sep"></span><button id="nb" aria-pressed="false">Notes</button>
-</div>
 
 <script>
 {
@@ -605,7 +609,7 @@ $('filters').innerHTML=cats.map((c,i)=>`<button aria-pressed="${i===0}">${esc(c)
 $('posts').innerHTML=POSTS.map(([c,t,d,dt,im],i)=>`<a class="post${i===0?' feat':''}" data-cat="${esc(c)}" ${i===2?'data-go="article"':''}><div class="im" style="background-image:url(${im})"></div><div class="bd"><span class="k">${esc(c)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><small>${dt}</small></div></a>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.textContent;
  const ps=[...document.querySelectorAll('#posts .post')];let first=true;ps.forEach(p=>{const show=c==='All'||p.dataset.cat===c;p.classList.toggle('hide',!show);p.classList.remove('feat');if(show&&first&&c==='All'){p.classList.add('feat');first=false}})});
-document.querySelectorAll('[data-cta]').forEach(el=>{const t=el.dataset.cta||"Let's Find Out <em>If We Can Help</em>";el.outerHTML=`<section class="dark section cta" data-ink><div class="wrap rv"><span class="eyebrow" style="justify-content:center">Free Consultation</span><h2>${t}</h2><p class="lead">${CTA_TEXT}</p><div class="btn-row"><a class="btn primary">📅 Schedule My Free Consultation</a></div></div></section>`});
+document.querySelectorAll('[data-cta]').forEach(el=>{const t=el.dataset.cta||"Let's Find Out <em>If We Can Help</em>";el.outerHTML=`<section class="dark section cta" data-ink><div class="wrap rv"><span class="eyebrow" style="justify-content:center">Free Consultation</span><h2>${t}</h2><p class="lead">${CTA_TEXT}</p><div class="btn-row"><a class="btn primary">Schedule My Free Consultation</a></div></div></section>`});
 $('toc').insertAdjacentHTML('beforeend',[...document.querySelectorAll('#art h2')].map(h=>`<a data-to="${h.id}">${esc(h.textContent.replace(/^\d/,'').trim())}</a>`).join(''));
 
 /* ---- meter ---- */
