@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 // The contact card behind the header's "Save Contact" button. A .vcf file is the one format every device knows:
 // iPhone shows a contact preview with "Create New Contact", Android opens it in Contacts, and computers open it in
-// Contacts or Outlook. Everything comes from Site Settings in the portal, so it stays current.
+// Contacts or Outlook. Everything comes from Company Profile in the portal, so it stays current.
 export const revalidate = 300;
 
 // vCard text values escape \ , ; and new lines, and long lines are folded at 75 bytes
@@ -26,6 +26,7 @@ export async function GET() {
   let photo = "";
   try { photo = (await readFile(path.join(process.cwd(), "public/brand/contact-photo.jpg"))).toString("base64"); } catch {}
   const tel = s.phone.trim();
+  const portal = (s.portalUrl || site.portalUrl).replace(/\/$/, "");
   // With a person's name the card is theirs at the company; without one it shows as the company
   const name = s.contactName.trim(), parts = name.split(/\s+/);
   const first = name ? parts.slice(0, -1).join(" ") || parts[0] : "", last = parts.length > 1 ? parts[parts.length - 1] : "";
@@ -38,7 +39,10 @@ export async function GET() {
     name ? (s.contactTitle && `TITLE:${esc(s.contactTitle)}`) : "X-ABShowAs:COMPANY",
     tel && `TEL;TYPE=WORK,VOICE:${tel}`,
     s.email && `EMAIL;TYPE=INTERNET,WORK:${esc(s.email)}`,
-    `URL;TYPE=WORK:${site.url}`,
+    `item1.URL:${site.url}`,
+    "item1.X-ABLabel:Website",
+    portal && `item2.URL:${portal}/login`,
+    portal && "item2.X-ABLabel:Client Portal Login",
     s.city && `ADR;TYPE=WORK:;;${esc(s.streetAddress)};${esc(s.city)};${esc(s.region)};${esc(s.postalCode)};USA`,
     s.linkedinUrl && `X-SOCIALPROFILE;TYPE=linkedin:${s.linkedinUrl}`,
     s.contactNote && `NOTE:${esc(s.contactNote)}`,

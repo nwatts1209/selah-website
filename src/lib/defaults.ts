@@ -10,6 +10,7 @@ export type SiteSettings = {
   tagline: string;
   email: string;
   phone: string;
+  portalUrl: string; // client portal login (second web address on the contact card)
   contactName: string; // person on the contact card
   contactTitle: string;
   contactNote: string; // description saved with the contact card (header Save Contact button)
@@ -116,6 +117,7 @@ export const defaultSettings: SiteSettings = {
   tagline: "Turn insight into action.",
   email: "nathan@selahimpact.com",
   phone: "",
+  portalUrl: "",
   contactName: "Nathan Watts",
   contactTitle: "Founder",
   contactNote: "Selah Consulting helps small businesses in Chattanooga and beyond find the time and money leaking out of their operations: efficiency audits, process consulting, and vendor and bill cost audits. Vendor-neutral, no referral fees. Turn insight into action.",
