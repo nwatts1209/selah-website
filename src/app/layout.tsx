@@ -35,7 +35,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [s, home, services] = await Promise.all([getSettings(), getHome(), getServices()]);
-  const sameAs = [s.linkedinUrl, s.googleBusinessUrl].filter(Boolean);
+  const sameAs = [s.linkedinUrl, s.googleBusinessUrl, s.facebookUrl, s.instagramUrl].filter(Boolean);
   const org = {
     "@context": "https://schema.org",
     "@type": ["ProfessionalService", "LocalBusiness"],
@@ -49,7 +49,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     description: home.seoDescription,
     slogan: s.tagline,
     priceRange: "Free consultation",
-    address: { "@type": "PostalAddress", addressLocality: s.city, addressRegion: s.region, addressCountry: "US" },
+    address: { "@type": "PostalAddress", ...(s.streetAddress ? { streetAddress: s.streetAddress } : {}), addressLocality: s.city, addressRegion: s.region, ...(s.postalCode ? { postalCode: s.postalCode } : {}), addressCountry: "US" },
     areaServed: s.serviceAreas.map((a) => ({ "@type": "Place", name: a })),
     knowsAbout: ["Operational efficiency", "Cost reduction", "Bill auditing", "Vendor contract negotiation", "Process improvement", "Standard operating procedures", "Profit margin improvement", "Business consulting"],
     hasOfferCatalog: { "@type": "OfferCatalog", name: "Consulting Services", itemListElement: services.map((x) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: x.name, url: `${site.url}/services/${x.slug}` } })) },

@@ -30,7 +30,7 @@ export default async function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
-              <li>{s.city}, {s.region}</li>
+              <li>{s.streetAddress ? <>{s.streetAddress}<br /></> : null}{s.city}, {s.region}{s.postalCode ? ` ${s.postalCode}` : ""}</li>
               {s.phone && <li><a href={`tel:${s.phone.replace(/[^\d+]/g, "")}`}>{s.phone}</a></li>}
               <li><a href={`mailto:${s.email}`}>{s.email}</a></li>
               {s.linkedinUrl && <li><a href={s.linkedinUrl} target="_blank" rel="noopener">LinkedIn</a></li>}

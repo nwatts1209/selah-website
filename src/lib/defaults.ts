@@ -13,6 +13,8 @@ export type SiteSettings = {
   contactName: string; // person on the contact card
   contactTitle: string;
   contactNote: string; // description saved with the contact card (header Save Contact button)
+  streetAddress: string; // blank unless Company Profile says to show it
+  postalCode: string;
   city: string;
   region: string;
   regionName: string;
@@ -20,6 +22,8 @@ export type SiteSettings = {
   bookingUrl: string;
   linkedinUrl: string;
   googleBusinessUrl: string;
+  facebookUrl: string;
+  instagramUrl: string;
   ctaEyebrow: string;
   ctaTitle: string;
   ctaText: string;
@@ -115,6 +119,8 @@ export const defaultSettings: SiteSettings = {
   contactName: "Nathan Watts",
   contactTitle: "Founder",
   contactNote: "Selah Consulting helps small businesses in Chattanooga and beyond find the time and money leaking out of their operations: efficiency audits, process consulting, and vendor and bill cost audits. Vendor-neutral, no referral fees. Turn insight into action.",
+  streetAddress: "",
+  postalCode: "",
   city: "Chattanooga",
   region: "TN",
   regionName: "Tennessee",
@@ -126,6 +132,8 @@ export const defaultSettings: SiteSettings = {
   bookingUrl: "",
   linkedinUrl: "",
   googleBusinessUrl: "",
+  facebookUrl: "",
+  instagramUrl: "",
   ctaEyebrow: "Free Consultation",
   ctaTitle: "Let's Find Out If We Can Help",
   ctaText: "Book a free, no-pressure 30-minute consultation. We'll look at where your business is losing time and money, and tell you honestly whether we're the right fit.",
