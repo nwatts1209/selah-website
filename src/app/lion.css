@@ -1,0 +1,120 @@
+/* Lion loading feedback. Copied in look and timing from the portal's approved mockup (design/mockups/loading-lion.html).
+   Four layers on the same logo: faint outline, gold that rises paw-to-mane (--p 0..1), a glint, and the crown (lands last). */
+
+/* ================= THE LION ================= */
+.ld-lion { --p: 0; position: relative; width: var(--w, 120px); aspect-ratio: 512/532; flex: none; }
+.ld-lion > i { position: absolute; inset: 0; -webkit-mask: var(--m-body) center/contain no-repeat; mask: var(--m-body) center/contain no-repeat; }
+.ld-lion .l-base { background: var(--lion-empty); }
+.ld-lion .l-fill { background: var(--gold-grad); clip-path: inset(calc(100% - var(--p) * 78%) 0 0 0); transition: clip-path .45s cubic-bezier(.3,.8,.3,1); }
+.ld-lion .l-fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.75) 48%, transparent 60%) 0 0/300% 100% no-repeat; animation: ld-glint 2.4s ease-in-out infinite; }
+.ld-lion .l-crown { -webkit-mask-image: var(--m-crown); mask-image: var(--m-crown); background: var(--lion-empty); transform-origin: 73% 22%; transition: background .3s, transform .5s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
+.ld-lion.crowned .l-crown { background: var(--gold-grad); animation: ld-crownland .6s cubic-bezier(.3,1.6,.5,1); }
+.ld-lion .spark { position: absolute; width: 10%; aspect-ratio: 1; left: var(--x); top: var(--y); opacity: 0; pointer-events: none; background: var(--gold-pale); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.ld-lion.crowned .spark { animation: ld-spark .9s ease-out var(--d, 0s) both; }
+.ld-lion.breathe { animation: ld-breathe 2.6s ease-in-out infinite; }
+.ld-lion.err .l-fill { background: var(--ld-faint); opacity: .55; }
+.ld-lion.err .l-fill::after { display: none; }
+.ld-lion.err .l-crown { background: var(--ld-red); transform: translate(9%, 9%) rotate(24deg); }
+@keyframes ld-glint { 0% { background-position: 120% 0; } 60%, 100% { background-position: -60% 0; } }
+@keyframes ld-crownland { 0% { transform: translateY(-30%) scale(.7); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ld-spark { 0% { opacity: 0; transform: scale(.2) rotate(0); } 40% { opacity: 1; transform: scale(1.1) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+@keyframes ld-breathe { 0%, 100% { filter: drop-shadow(0 0 0 rgba(197,160,89,0)); } 50% { filter: drop-shadow(0 0 16px rgba(197,160,89,.55)); } }
+@keyframes ld-bob { 50% { transform: translateY(-3px); opacity: .6; } }
+
+/* ---- 1. Every tap answers: a soft gold ripple, clipped to what you tapped ---- */
+.ld-rip { position: fixed; overflow: hidden; pointer-events: none; z-index: 120; }
+.ld-rip i { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle, rgba(227,200,142,.55), rgba(197,160,89,0) 70%); animation: ld-ripple .6s ease-out forwards; }
+@keyframes ld-ripple { to { transform: scale(28); opacity: 0; } }
+
+/* ---- 2. Gold line across the top, with a tiny crown leading it ---- */
+.ld-top { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 130; background: linear-gradient(90deg, rgba(197,160,89,.2), var(--gold) 60%, var(--gold-pale)); box-shadow: 0 0 12px var(--gold); opacity: 0; transition: width .35s ease, opacity .3s; pointer-events: none; }
+.ld-top.on { opacity: 1; }
+.ld-top i { position: absolute; right: -9px; top: 4px; width: 18px; height: 12px; background: var(--champagne); filter: drop-shadow(0 0 5px var(--gold)); -webkit-mask: var(--m-crown-solo) center/contain no-repeat; mask: var(--m-crown-solo) center/contain no-repeat; animation: ld-bob 1s ease-in-out infinite; }
+.ld-top.bad { background: var(--ld-red); box-shadow: 0 0 10px var(--ld-red); }
+.ld-top.bad i { background: var(--ld-red); transform: rotate(24deg); animation: none; }
+
+/* ---- 3–5. The lion screen (only after 0.7s): over a faint, blurred outline of the page ---- */
+.ld-screen { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; align-content: center; gap: 14px; padding: 96px 24px 24px; text-align: center; color: var(--ld-text); background: var(--ld-scrim); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: ld-fadein .35s ease; }
+.ld-screen h2 { font: 600 clamp(17px, 2vw, 21px) var(--font-display); letter-spacing: .06em; margin: 4px 0 0; color: var(--ld-text); }
+.ld-screen .line { color: var(--ld-muted); font-size: 14.5px; line-height: 1.5; min-height: 22px; max-width: 46ch; transition: opacity .3s; }
+.ld-screen .line.swap { opacity: 0; }
+.ld-screen .pct { font: 600 11px var(--font-mono); letter-spacing: .14em; color: var(--gold); }
+.ld-screen .acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.ld-screen .acts .btn:not(.primary) { background: transparent; color: var(--ld-text); border-color: var(--ld-line); }
+.ld-screen.leaving { animation: ld-leave .45s ease forwards; }
+html.ld-wait #main { opacity: .35; filter: blur(1px); pointer-events: none; transition: opacity .3s; }
+html.ld-pagein #main { animation: ld-pagein .45s ease; }
+@keyframes ld-fadein { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ld-leave { to { opacity: 0; transform: scale(1.04); } }
+@keyframes ld-pagein { from { opacity: 0; transform: translateY(8px); } }
+
+/* The faint page outline loading.tsx shows while the next page is on its way */
+.ld-ghost { opacity: .35; filter: blur(1px); pointer-events: none; }
+.ld-ghost .gh-hero { background: var(--navy); padding: clamp(64px, 8vw, 104px) 0; }
+.ld-ghost .gh-body { background: var(--paper); padding: 56px 0; }
+.ld-ghost .sk { background: rgba(160,178,214,.22); border-radius: 8px; }
+.ld-ghost .gh-body .sk { background: rgba(17,26,46,.08); }
+.ld-ghost .gh-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
+@media (max-width: 760px) { .ld-ghost .gh-cards { grid-template-columns: 1fr; } }
+
+/* ---- 6. Offline: banner with a tilted grey crown ---- */
+.ld-off { position: fixed; left: 12px; right: 12px; top: 10px; z-index: 140; pointer-events: none; max-width: 520px; margin: 0 auto; display: flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 12px; background: var(--ld-panel); color: var(--ld-text); border: 1px solid var(--ld-line); box-shadow: 0 10px 30px rgba(0,0,0,.35); font-weight: 600; font-size: 15px; line-height: 1.4; transform: translateY(-160%); transition: transform .35s cubic-bezier(.3,1.3,.5,1); }
+.ld-off.on { transform: none; }
+.ld-off .cr { width: 26px; height: 17px; flex: none; background: var(--ld-faint); -webkit-mask: var(--m-crown-solo) center/contain no-repeat; mask: var(--m-crown-solo) center/contain no-repeat; transform: rotate(-14deg); }
+.ld-off small { display: block; font-weight: 400; color: var(--ld-muted); font-size: 13.5px; }
+.ld-off.back { border-color: var(--gold); }
+.ld-off.back .cr { background: var(--champagne); transform: none; filter: drop-shadow(0 0 6px var(--gold)); animation: ld-stamp .5s cubic-bezier(.3,1.8,.5,1); }
+@keyframes ld-stamp { from { transform: scale(2.4) rotate(-20deg); opacity: 0; } }
+
+/* ---- 7. Booking form button: gold pours across, then a crown stamp ---- */
+.ld-btn { position: relative; overflow: hidden; }
+.ld-btn > * { position: relative; }
+.ld-btn .mini { width: 16px; height: 11px; flex: none; background: currentColor; -webkit-mask: var(--m-crown-solo) center/contain no-repeat; mask: var(--m-crown-solo) center/contain no-repeat; }
+.btn.ld-btn.saving { color: var(--gold-ink); background: transparent; border-color: var(--gold); box-shadow: none; cursor: progress; opacity: 1; }
+.btn.ld-btn.saving::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(197,160,89,.08), rgba(197,160,89,.35)); transform-origin: left; animation: ld-pour 1.6s ease-out forwards; }
+.btn.ld-btn.saving .mini { animation: ld-bob .7s ease-in-out infinite; }
+.btn.ld-btn.done { background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); border-color: var(--green); box-shadow: none; opacity: 1; }
+.btn.ld-btn.done .mini { animation: ld-stamp .45s cubic-bezier(.3,1.8,.5,1); }
+.btn.ld-btn.fail { border-color: var(--red); color: var(--red); background: transparent; box-shadow: none; }
+.btn.ld-btn.saving::after, .btn.ld-btn.done::after, .btn.ld-btn.fail::after { display: none; }
+@keyframes ld-pour { from { transform: scaleX(0); } to { transform: scaleX(.92); } }
+
+/* ---- 8. First visit: gold dust pours in on silk ribbons, swirls into a big lion, the crown drops with a shockwave,
+   SELAH lands, then the lion streams into the header logo as an iris opens onto the page (canvas: introEngine.ts) ---- */
+@property --hole { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.ld-intro { display: none; }
+.intro-on .ld-intro { position: fixed; inset: 0; z-index: 150; display: block; cursor: pointer; overflow: hidden; animation: ld-introout .5s 9s forwards; }
+.intro-on body { overflow: hidden; }
+.ld-intro .veil { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, var(--navy-2) 0%, var(--navy-deep) 55%, #070B15 100%);
+  -webkit-mask: radial-gradient(circle at 50% 39%, transparent calc(var(--hole) - 45vmin), #000 var(--hole)); mask: radial-gradient(circle at 50% 39%, transparent calc(var(--hole) - 45vmin), #000 var(--hole)); }
+.ld-intro canvas { position: absolute; inset: 0; display: block; }
+.ld-intro .txt { position: absolute; left: 0; right: 0; top: calc(var(--lion-bottom, 62vh) + clamp(10px, 3vh, 34px)); display: grid; justify-items: center; gap: clamp(6px, 1.4vh, 14px); text-align: center; pointer-events: none; padding: 0 12px; }
+.ld-intro .word { font: 600 min(10vw, 12vh, 112px)/1 var(--font-display); letter-spacing: .28em; margin-right: -.28em; color: var(--on-navy); text-shadow: 0 0 30px rgba(197,160,89,.35); white-space: nowrap; }
+.ld-intro .word span { display: inline-block; opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(1.8); filter: blur(14px); }
+.ld-intro.text .word span { opacity: 1; transform: none; filter: none; transition: transform .8s cubic-bezier(.2,1.2,.3,1) var(--dl), opacity .5s ease var(--dl), filter .7s ease var(--dl); }
+.ld-intro .rule { width: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-pale) 50%, var(--gold) 80%, transparent); box-shadow: 0 0 10px var(--gold); }
+.ld-intro.text .rule { width: min(460px, 72vw); transition: width .9s cubic-bezier(.5,0,.2,1) .55s; }
+.ld-intro .subw { font: 600 clamp(11px, 1.4vw, 15px) var(--font-display); letter-spacing: 1.4em; margin-right: -1.4em; color: var(--champagne); opacity: 0; }
+.ld-intro.text .subw { opacity: 1; letter-spacing: .55em; margin-right: -.55em; transition: opacity .8s ease .75s, letter-spacing 1.2s cubic-bezier(.2,.8,.2,1) .75s, margin .2s .75s; }
+.ld-intro .tag { font: 500 clamp(11px, 1.2vw, 13px) var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--on-navy-muted); }
+.ld-intro .tag span { display: inline-block; opacity: 0; transform: translateY(10px); }
+.ld-intro.text .tag span { opacity: 1; transform: none; transition: opacity .5s ease var(--dl), transform .6s cubic-bezier(.2,1.2,.3,1) var(--dl); }
+.ld-intro .ld-skip { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font: 600 10.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(180,186,198,.5); opacity: 0; animation: ld-letter .6s ease 1.2s forwards; pointer-events: none; }
+.ld-intro.exit { pointer-events: none; }
+.ld-intro.exit .veil { --hole: 160vmax; opacity: 0; transition: --hole 1.1s cubic-bezier(.55,0,.3,1) .1s, opacity .9s ease .05s; }
+.ld-intro.exit .txt { opacity: 0; transform: translateY(-24px) scale(.96); filter: blur(6px); transition: opacity .45s ease, transform .6s ease, filter .5s ease; }
+.ld-intro.exit .ld-skip { opacity: 0 !important; animation: none; }
+@keyframes ld-letter { to { opacity: 1; transform: none; } }
+@keyframes ld-introout { to { opacity: 0; visibility: hidden; } }
+/* When the iris opens, the page beneath rises gently into place */
+html.intro-reveal #main { animation: ld-rise 1s cubic-bezier(.2,.8,.2,1); }
+@keyframes ld-rise { from { transform: translateY(18px) scale(.99); } }
+
+/* Reduced motion: no movement anywhere; the lion screen shows a still lion that says "Loading…" */
+@media (prefers-reduced-motion: reduce) {
+  .ld-lion .l-fill::after, .ld-lion.breathe, .ld-top i, .ld-btn .mini, .btn.ld-btn.saving::before, .ld-lion.crowned .spark { animation: none !important; }
+  .ld-lion .l-fill, .ld-lion .l-crown, .ld-top { transition: none; }
+  .ld-rip { display: none; }
+  .ld-screen, .ld-screen.leaving, html.ld-pagein #main, .ld-off.back .cr, .btn.ld-btn.done .mini, .ld-lion.crowned .l-crown { animation: none; }
+  .ld-off { transition: none; }
+}

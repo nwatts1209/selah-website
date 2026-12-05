@@ -1,18 +1,33 @@
 "use client";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { submitInquiry, type BookState } from "./actions";
 import { interestOptions, sizeOptions } from "@/lib/site";
 import { Check } from "@/components/Icons";
 
+// If the request can't reach the server at all (offline, dropped connection), say so instead of crashing the page.
+const send = async (prev: BookState, form: FormData): Promise<BookState> => {
+  try { return await submitInquiry(prev, form); }
+  catch { return { ok: false, error: "We couldn't send your request. Check your connection, then try again." }; }
+};
+
 export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
-  const [state, action, pending] = useActionState<BookState, FormData>(submitInquiry, { ok: false });
+  const [state, action, pending] = useActionState<BookState, FormData>(send, { ok: false });
+  // After a successful send the button shows a crown stamp and "Sent" for a moment, then the thank-you appears.
+  const [thanks, setThanks] = useState(false);
+  useEffect(() => {
+    if (!state.ok) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(() => setThanks(true), reduce ? 0 : 1200);
+    return () => clearTimeout(t);
+  }, [state]);
+  const btn = pending ? "saving" : state.ok ? "done" : state.error ? "fail" : "";
   // Topics picked on the homepage arrive as ?interest=A,B and start ticked.
   useEffect(() => {
     const picked = new URLSearchParams(window.location.search).get("interest")?.split(",") ?? [];
     document.querySelectorAll<HTMLInputElement>('input[name="interests"]').forEach((el) => { if (picked.includes(el.value)) el.checked = true; });
   }, []);
 
-  if (state.ok) {
+  if (state.ok && thanks) {
     return (
       <div className="form success" role="status">
         <div className="icon-badge"><Check /></div>
@@ -57,7 +72,10 @@ export default function BookForm({ bookingUrl }: { bookingUrl?: string }) {
         <div className="hp" aria-hidden="true"><label htmlFor="website">Website</label><input id="website" name="website" tabIndex={-1} autoComplete="off" /></div>
       </div>
       <div className="form-foot">
-        <button className="btn primary shimmer" type="submit" disabled={pending}>{pending ? "Sending…" : "Request My Free Consultation"}</button>
+        <button className={`btn primary ld-btn${btn ? ` ${btn}` : " shimmer"}`} type="submit" disabled={pending || state.ok} aria-live="polite">
+          {btn && <span className="mini" aria-hidden="true" />}
+          <span>{pending ? "Sending…" : state.ok ? "Sent" : state.error ? "Didn't Send · Try Again" : "Request My Free Consultation"}</span>
+        </button>
         <small>We never share your information.</small>
       </div>
     </form>

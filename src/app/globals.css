@@ -9,6 +9,13 @@
   --green: #2F7D52; --red: #B4443A;
   --cream: #F5F0E6; --cream-line: #E6DFD2; --navy-3: #18233B; --coral: #E2684A;
   --ember: rgba(214,150,70,.22); --ember-2: rgba(197,160,89,.14);
+  /* Lion loading (matches the portal's approved loading-lion mockup) */
+  --gold-pale: #F1DDB0; --bronze: #A9843F; --red-soft: #E37064; --green-soft: #6CC191;
+  --gold-grad: linear-gradient(180deg, var(--gold-pale) 0%, var(--champagne) 35%, var(--gold) 75%, var(--bronze) 100%);
+  --m-full: url(/brand/lion-mask.png); --m-body: url(/brand/lion-body.png); --m-crown: url(/brand/lion-crown.png); --m-crown-solo: url(/brand/lion-crown-solo.png);
+  /* Loading screens follow the device's dark/light setting */
+  --ld-scrim: rgba(11,18,34,.8); --ld-panel: var(--navy); --ld-text: var(--on-navy); --ld-muted: var(--on-navy-muted); --ld-faint: #98A1B3;
+  --ld-line: rgba(160,178,214,.3); --ld-red: var(--red-soft); --ld-green: var(--green-soft); --lion-empty: rgba(160,178,214,.22);
   --glow: 0 0 0 1px rgba(197,160,89,.5), 0 0 18px rgba(197,160,89,.24);
   --shadow: 0 10px 30px rgba(17,26,46,.08);
   --radius: 16px; --radius-sm: 10px;
@@ -17,6 +24,10 @@
   --font-mono: var(--font-jbm), "JetBrains Mono", ui-monospace, monospace;
   --wrap: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
+}
+@media (prefers-color-scheme: light) {
+  :root { --ld-scrim: rgba(244,244,244,.84); --ld-panel: var(--paper); --ld-text: var(--text); --ld-muted: var(--muted); --ld-faint: #696E78;
+    --ld-line: rgba(17,26,46,.24); --ld-red: var(--red); --ld-green: var(--green); --lion-empty: rgba(17,26,46,.14); }
 }
 
 *,*::before,*::after { box-sizing: border-box; }

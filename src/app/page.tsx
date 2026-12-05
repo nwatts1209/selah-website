@@ -10,7 +10,6 @@ import AuditFlow from "@/components/home/AuditFlow";
 import InkSmoke from "@/components/home/InkSmoke";
 import GoldStream from "@/components/home/GoldStream";
 import PainCheck from "@/components/home/PainCheck";
-import IntroRing, { introScript } from "@/components/home/IntroRing";
 import "./home.css";
 import { listPosts, formatDate } from "@/lib/blog";
 import { getHome, getServices, getSettings } from "@/lib/content";
@@ -30,8 +29,6 @@ export default async function Home() {
   const words = h.tickerWords.length ? h.tickerWords : [];
   return (
     <div className="home">
-      <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      <IntroRing />
       <InkSmoke />
       <GoldStream />
       {/* Hero: headline, leak meter, and a live sample audit (its labels are the four "orbit" cards) */}

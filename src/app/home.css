@@ -141,17 +141,6 @@
 @media (max-width: 1240px) { .h-stream { display: none; } }
 
 /* First-visit intro ring */
-.h-intro { display: none; }
-.intro-on .h-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--navy-deep); animation: h-introout .4s 2.8s forwards; }
-.h-intro.go { background: transparent; transition: background .5s; }
-.h-intro svg { width: 110px; height: 110px; grid-area: 1 / 1; transition: opacity .3s; }
-.h-intro.go svg, .h-intro.go .n { opacity: 0; }
-.h-intro circle { fill: none; stroke-width: 2; }
-.h-intro .bg { stroke: rgba(197,160,89,.15); }
-.h-intro .rg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 339.3; }
-.h-intro .lion { grid-area: 1 / 1; width: 56px; color: var(--gold); opacity: 0; transition: transform .7s cubic-bezier(.7,0,.2,1); }
-.h-intro .n { grid-area: 1 / 1; transform: translateY(72px); font: 600 12px var(--font-mono); color: var(--champagne); transition: opacity .3s; }
-@keyframes h-introout { to { opacity: 0; visibility: hidden; } }
 
 /* Keep the footer above the fixed smoke layer */
 .ftr { position: relative; z-index: 2; }
