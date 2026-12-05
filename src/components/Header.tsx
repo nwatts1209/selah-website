@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Brand from "./Brand";
-import { Close, Menu } from "./Icons";
+import { Close, ContactAdd, Menu } from "./Icons";
 import { nav, site } from "@/lib/site";
 
 export default function Header() {
@@ -15,6 +15,10 @@ export default function Header() {
     <header className="hdr">
       <div className="wrap">
         <Brand />
+        {/* Always visible: saves the business contact card (phone, email, website, short description) to any device */}
+        <a href="/contact.vcf" className="save-contact" aria-label="Save our contact details to your phone or computer" title="Save Contact">
+          <ContactAdd /><span>Save Contact</span>
+        </a>
         <button className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((o) => !o)}>
           {open ? <Close /> : <Menu />}
         </button>

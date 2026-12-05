@@ -28,3 +28,4 @@ export function TileIcon({ name }: { name?: string }) {
 export const Pin = (p: P) => (<svg {...base} {...p}><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>);
 export const Plus = (p: P) => (<svg {...base} {...p}><path d="M12 5v14M5 12h14" /></svg>);
 export const Phone = (p: P) => (<svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>);
+export const ContactAdd = (p: P) => (<svg {...base} {...p}><rect x="3" y="4" width="14" height="16" rx="2" /><circle cx="10" cy="10" r="2.6" /><path d="M5.8 17a4.4 4.4 0 0 1 8.4 0M20 8v6M17 11h6" /></svg>);
