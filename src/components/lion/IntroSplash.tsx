@@ -7,7 +7,8 @@ import { runIntro } from "./introEngine";
 // reduced motion); CSS removes it on its own after 9 seconds, so it can never get stuck. Tap or press any key to skip.
 // Same "seen" key as the earlier intro, so people who already saw that one aren't shown this one.
 const KEY = "selah-intro-seen";
-export const introScript = `try{if(!localStorage.getItem("${KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}`;
+// Never on the digital card page: people scanning a QR code should see the card straight away.
+export const introScript = `try{if(!/^\\/card/.test(location.pathname)&&!localStorage.getItem("${KEY}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-on")}catch(e){}`;
 
 // Each letter of SELAH flies in from its own direction
 const FLY = [[-220, -140, -28], [-90, 180, 22], [0, -230, -12], [120, 200, 30], [240, -120, 18]];
@@ -18,8 +19,8 @@ export default function IntroSplash({ tagline }: { tagline: string }) {
 
   useEffect(() => {
     const html = document.documentElement;
-    try { localStorage.setItem(KEY, "1"); } catch {}
     if (!html.classList.contains("intro-on") || !root.current || !canvas.current) return;
+    try { localStorage.setItem(KEY, "1"); } catch {}
     let stop: (() => void) | undefined, done = false;
     const end = () => {
       if (done) return; done = true;

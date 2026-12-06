@@ -29,3 +29,8 @@ export const Pin = (p: P) => (<svg {...base} {...p}><path d="M12 21s-7-6.2-7-11.
 export const Plus = (p: P) => (<svg {...base} {...p}><path d="M12 5v14M5 12h14" /></svg>);
 export const Phone = (p: P) => (<svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>);
 export const ContactAdd = (p: P) => (<svg {...base} {...p}><rect x="3" y="4" width="14" height="16" rx="2" /><circle cx="10" cy="10" r="2.6" /><path d="M5.8 17a4.4 4.4 0 0 1 8.4 0M20 8v6M17 11h6" /></svg>);
+export const Chat = (p: P) => (<svg {...base} {...p}><path d="M4 5h16v11H9l-5 4z" /></svg>);
+export const Globe = (p: P) => (<svg {...base} {...p}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>);
+export const Lock = (p: P) => (<svg {...base} {...p}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>);
+export const Chevron = (p: P) => (<svg {...base} {...p}><path d="m9 6 6 6-6 6" /></svg>);
+export const QrIcon = (p: P) => (<svg {...base} {...p}><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" /></svg>);

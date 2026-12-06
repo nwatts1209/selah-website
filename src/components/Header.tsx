@@ -15,10 +15,10 @@ export default function Header() {
     <header className="hdr">
       <div className="wrap">
         <Brand />
-        {/* Always visible: saves the business contact card (phone, email, website, short description) to any device */}
-        <a href="/contact.vcf" className="save-contact" aria-label="Save our contact details to your phone or computer" title="Save Contact">
+        {/* Always visible: opens the digital business card (Save Contact, call, text, share your info back) */}
+        <Link href="/card" className="save-contact" aria-label="Save our contact details to your phone or computer" title="Save Contact">
           <ContactAdd /><span>Save Contact</span>
-        </a>
+        </Link>
         <button className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen((o) => !o)}>
           {open ? <Close /> : <Menu />}
         </button>
