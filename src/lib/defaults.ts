@@ -120,7 +120,7 @@ export const defaultSettings: SiteSettings = {
   portalUrl: "",
   contactName: "Nathan Watts",
   contactTitle: "Founder",
-  contactNote: "Selah Consulting helps small businesses in Chattanooga and beyond find the time and money leaking out of their operations: efficiency audits, process consulting, and vendor and bill cost audits. Vendor-neutral, no referral fees. Turn insight into action.",
+  contactNote: "Small business consulting: efficiency, process and bill audits. Vendor-neutral. Turn insight into action.",
   streetAddress: "",
   postalCode: "",
   city: "Chattanooga",

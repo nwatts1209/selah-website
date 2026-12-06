@@ -37,13 +37,14 @@ export async function GET() {
     `FN:${esc(name || s.businessName)}`,
     `ORG:${esc(s.businessName)}`,
     name ? (s.contactTitle && `TITLE:${esc(s.contactTitle)}`) : "X-ABShowAs:COMPANY",
-    tel && `TEL;TYPE=WORK,VOICE:${tel}`,
+    tel && `TEL;TYPE=WORK,VOICE,pref:${tel}`,
     s.email && `EMAIL;TYPE=INTERNET,WORK:${esc(s.email)}`,
     `item1.URL:${site.url}`,
     "item1.X-ABLabel:Website",
     portal && `item2.URL:${portal}/login`,
     portal && "item2.X-ABLabel:Client Portal Login",
-    s.city && `ADR;TYPE=WORK:;;${esc(s.streetAddress)};${esc(s.city)};${esc(s.region)};${esc(s.postalCode)};USA`,
+    // A city-only address just adds a big map of the whole city and pushes Create New Contact down, so only a real street address goes on
+    s.streetAddress && `ADR;TYPE=WORK:;;${esc(s.streetAddress)};${esc(s.city)};${esc(s.region)};${esc(s.postalCode)};`,
     s.linkedinUrl && `X-SOCIALPROFILE;TYPE=linkedin:${s.linkedinUrl}`,
     s.contactNote && `NOTE:${esc(s.contactNote)}`,
     photo && `PHOTO;ENCODING=b;TYPE=JPEG:${photo}`,
@@ -54,7 +55,8 @@ export async function GET() {
   return new Response(body, {
     headers: {
       "Content-Type": "text/vcard; charset=utf-8",
-      "Content-Disposition": `attachment; filename="${file}"`,
+      // inline: the phone opens the card right away instead of asking to download a file first
+      "Content-Disposition": `inline; filename="${file}"`,
       "Cache-Control": "public, max-age=0, s-maxage=300",
     },
   });
